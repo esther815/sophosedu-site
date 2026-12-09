@@ -34,6 +34,8 @@ a{color:inherit}h1,h2{text-wrap:balance}p,li{text-wrap:pretty}
 .q{font:inherit;font-size:15px;padding:9px 16px;border:1px solid var(--line);border-radius:999px;background:#fff;min-width:220px}
 .nc{padding:40px 0 36px;border-bottom:1px solid var(--line)}
 .meta{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;font-size:14px;color:var(--muted)}
+.dbt{padding:1px 8px;border:1px solid var(--wine2);color:var(--wine2);font-weight:700;font-size:12px;border-radius:3px}
+.ser{font:inherit;font-size:12px;padding:1px 8px;border:0;border-radius:3px;background:#F1E3C3;color:#5C1A28;cursor:pointer}
 .cat{padding:1px 10px;background:var(--ivory);border:1px solid var(--line);color:var(--wine2);font-weight:700;font-size:13px}
 .nc h2{margin:14px 0 0;font-family:var(--serif);font-size:clamp(25px,3vw,32px);line-height:1.38;color:var(--ink);letter-spacing:-.02em}
 .deck{margin:12px 0 0;font-size:17.5px;color:var(--wine2);font-weight:500;line-height:1.7}
@@ -66,9 +68,27 @@ footer{margin-top:70px;padding:34px 0 50px;border-top:1px solid var(--line);font
 <header class="hd"><div class="wrap"><a class="brand" href="index.html"><img src="img/icon.png" alt=""><span><b>Sophos Edu</b><span>소포스에듀</span></span></a><a class="back" href="index.html">홈으로 →</a></div></header>
 <main class="wrap">
 <section class="mast"><p class="k">SOPHOS JOURNAL</p><h1>소포스 저널</h1><p>학부모가 꼭 알아야 할 입시·교육 뉴스를 골라, 제목만 읽어도 알 수 있게 정리합니다.</p><div class="mbtn"><button type="button" id="shareAll"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-3px"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg> 소포스 저널 공유하기</button></div><div class="rule"></div></section>
-<section class="top3" aria-label="최근 소식 세 줄"><p>LATEST · 최근 세 줄</p><ol><li><a href="#2611-25-seoul-essay"><span>서·논술형</span>서울 내신 서·논술형 비중, 2029년 50% 이상 목표</a></li><li><a href="#2611-24-exam-smartdevice"><span>내신</span>내신 시험 스마트기기 부정행위, 당일 전 과목 0점 권고</a></li><li><a href="#2611-20-csat-jeongsi"><span>수능</span>쉬운 수능, 정시 당락은 수학과 탐구가 가른다</a></li></ol></section>
-<div class="tools"><div class="chips" role="group" aria-label="분류"><button type="button" class="chip" data-f="전체" aria-pressed="true">전체</button><button type="button" class="chip" data-f="수능" aria-pressed="false">수능</button><button type="button" class="chip" data-f="논술" aria-pressed="false">논술</button><button type="button" class="chip" data-f="서·논술형" aria-pressed="false">서·논술형</button><button type="button" class="chip" data-f="대입" aria-pressed="false">대입</button><button type="button" class="chip" data-f="고입" aria-pressed="false">고입</button><button type="button" class="chip" data-f="내신" aria-pressed="false">내신</button><button type="button" class="chip" data-f="교육정책" aria-pressed="false">교육정책</button></div><input class="q" type="search" placeholder="검색 (예: 5등급, 정시)" aria-label="소포스 저널 검색"></div>
-<section id="list"><article class="nc" data-cat="서·논술형" id="2611-25-seoul-essay">
+<section class="top3" aria-label="최근 소식 세 줄"><p>LATEST · 최근 세 줄</p><ol><li><a href="#2612-09-germany-afd-premier"><span>시사</span>독일 작센안할트주, 독일대안당 지크문트를 주총리로 선출</a></li><li><a href="#2611-30-spain-election"><span>시사</span>스페인 총선, 국민당 1당·복스 3위…연정이 정부를 가른다</a></li><li><a href="#2611-25-seoul-essay"><span>서·논술형</span>서울 내신 서·논술형 비중, 2029년 50% 이상 목표</a></li></ol></section>
+<div class="tools"><div class="chips" role="group" aria-label="분류"><button type="button" class="chip" data-f="전체" aria-pressed="true">전체</button><button type="button" class="chip" data-f="수능" aria-pressed="false">수능</button><button type="button" class="chip" data-f="논술" aria-pressed="false">논술</button><button type="button" class="chip" data-f="서·논술형" aria-pressed="false">서·논술형</button><button type="button" class="chip" data-f="대입" aria-pressed="false">대입</button><button type="button" class="chip" data-f="고입" aria-pressed="false">고입</button><button type="button" class="chip" data-f="내신" aria-pressed="false">내신</button><button type="button" class="chip" data-f="교육정책" aria-pressed="false">교육정책</button><button type="button" class="chip" data-f="시사" aria-pressed="false">시사</button><button type="button" class="chip" data-f="토론" aria-pressed="false">토론</button></div><input class="q" type="search" placeholder="검색 (예: 5등급, 정시)" aria-label="소포스 저널 검색"></div>
+<section id="list"><article class="nc" data-cat="시사" data-debate="1" id="2612-09-germany-afd-premier">
+  <div class="meta"><span class="cat">시사</span><span class="dbt" title="수업 토론 주제">토론</span><button type="button" class="ser" data-ser="유럽 선거와 연정" title="같은 연속 보도만 보기">연속 · 유럽 선거와 연정</button><time datetime="2026-12-09">2026. 12. 9.(수)</time><span class="src">아시아투데이</span></div>
+  <h2>독일 작센안할트주, 독일대안당 지크문트를 주총리로 선출</h2>
+  <p class="deck">12월 8일 주의회 2차 투표에서 독일대안당(AfD)의 울리히 지크문트가 44표로 당선됐다. 2013년 창당한 이 정당이 주정부를 이끄는 것은 처음이다.</p>
+  <div class="three"><p class="lab">세 줄 요약</p><ol><li>1차 투표에서는 재적 83명의 과반인 42표에 한 표 모자란 41표였다. 비밀투표라 2차 투표에서 늘어난 표의 출처는 확인되지 않았다.</li><li>작센안할트주 헌법수호청은 이 주의 AfD를 &#x27;확인된 우익 극단주의 조직&#x27;으로 분류하고, 지크문트는 &#x27;극우&#x27;라는 규정을 부인한다.</li><li>로이터에 따르면 집권 100일 과제는 공영방송 수신료 폐지, 체류권 없는 외국인 추방, 난민 자녀 분리 교육이다.</li></ol></div>
+  <p class="note"><b>소포스 노트</b>독일은 주정부가 교육을 맡아, 주정부가 바뀌면 학교 정책도 달라질 수 있습니다. 같은 정당을 매체마다 &#x27;극우&#x27;, &#x27;강경 우파&#x27;로 다르게 부르니, 자녀와 기사 속 이름 붙이기를 비교하며 사실과 평가를 나눠 읽어 보세요.</p>
+  <div class="acts"><a class="orig" href="https://asiatoday.co.kr/kn/view.php?key=20261209010003353" target="_blank" rel="noopener nofollow">원문 기사 보기 · 아시아투데이 →</a>
+  <button type="button" class="shr" data-share-id="2612-09-germany-afd-premier" data-share-title="독일 작센안할트주, 독일대안당 지크문트를 주총리로 선출"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-3px"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg> 공유하기</button></div>
+</article>
+<article class="nc" data-cat="시사" data-debate="1" id="2611-30-spain-election">
+  <div class="meta"><span class="cat">시사</span><span class="dbt" title="수업 토론 주제">토론</span><button type="button" class="ser" data-ser="유럽 선거와 연정" title="같은 연속 보도만 보기">연속 · 유럽 선거와 연정</button><time datetime="2026-11-30">2026. 11. 30.(월)</time><span class="src">국제뉴스</span></div>
+  <h2>스페인 총선, 국민당 1당·복스 3위…연정이 정부를 가른다</h2>
+  <p class="deck">11월 29일 스페인 총선에서 국민당이 132석으로 제1당이 됐지만 과반(176석)에는 못 미쳤다. 52석을 얻은 복스와의 연정 여부가 정부 구성을 좌우한다.</p>
+  <div class="three"><p class="lab">세 줄 요약</p><ol><li>득표율은 국민당 32.5%, 사회노동당 28.9%(116석), 복스 16.1%였다. 복스는 2023년보다 19석 늘었다(잠정 집계).</li><li>국민당과 복스를 합치면 184석으로 과반을 넘는다. 두 정당은 이미 4개 지방정부를 함께 운영하고 있다.</li><li>투표율은 79.5%로 2023년보다 9.1%포인트 높았고, 주거비 급등과 이민 문제가 큰 쟁점이었다고 엘파이스는 전했다.</li></ol></div>
+  <p class="note"><b>소포스 노트</b>스페인은 의회가 총리를 뽑아 1당이 곧 정부가 되지 않습니다. 첫 총리 선출 투표 뒤 두 달 안에 내각을 꾸리지 못하면 재선거를 치릅니다. 자녀와 &#x27;1등 정당은 왜 바로 정부가 되지 못할까&#x27;를 함께 이야기해 보세요.</p>
+  <div class="acts"><a class="orig" href="https://www.gukjenews.com/news/articleView.html?idxno=3766940" target="_blank" rel="noopener nofollow">원문 기사 보기 · 국제뉴스 →</a>
+  <button type="button" class="shr" data-share-id="2611-30-spain-election" data-share-title="스페인 총선, 국민당 1당·복스 3위…연정이 정부를 가른다"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-3px"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg> 공유하기</button></div>
+</article>
+<article class="nc" data-cat="서·논술형" data-debate="0" id="2611-25-seoul-essay">
   <div class="meta"><span class="cat">서·논술형</span><time datetime="2026-11-25">2026. 11. 25.(수)</time><span class="src">교육을 비추다</span></div>
   <h2>서울 내신 서·논술형 비중, 2029년 50% 이상 목표</h2>
   <p class="deck">정근식 서울시교육감이 11월 24일 내신 서·논술형 비중을 해마다 높이겠다고 밝혔다. 다만 목표를 기계적으로 적용하지 않고 현장 상황을 보며 보완하겠다고 했다.</p>
@@ -77,7 +97,7 @@ footer{margin-top:70px;padding:34px 0 50px;border-top:1px solid var(--line);font
   <div class="acts"><a class="orig" href="https://www.kyobit.com/news/articleView.html?idxno=8356" target="_blank" rel="noopener nofollow">원문 기사 보기 · 교육을 비추다 →</a>
   <button type="button" class="shr" data-share-id="2611-25-seoul-essay" data-share-title="서울 내신 서·논술형 비중, 2029년 50% 이상 목표"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-3px"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg> 공유하기</button></div>
 </article>
-<article class="nc" data-cat="내신" id="2611-24-exam-smartdevice">
+<article class="nc" data-cat="내신" data-debate="0" id="2611-24-exam-smartdevice">
   <div class="meta"><span class="cat">내신</span><time datetime="2026-11-24">2026. 11. 24.(화)</time><span class="src">교육부</span></div>
   <h2>내신 시험 스마트기기 부정행위, 당일 전 과목 0점 권고</h2>
   <p class="deck">교육부가 11월 24일 국무회의에 중·고교 내신 시험의 스마트기기 부정행위 대응 방안을 보고했다. 고등학교는 2학기 기말고사부터 시험장 관리를 수능 수준으로 높인다.</p>
@@ -86,7 +106,7 @@ footer{margin-top:70px;padding:34px 0 50px;border-top:1px solid var(--line);font
   <div class="acts"><a class="orig" href="https://www.moe.go.kr/boardCnts/listRenew.do?boardID=294&amp;m=020402&amp;s=moe" target="_blank" rel="noopener nofollow">원문 기사 보기 · 교육부 →</a>
   <button type="button" class="shr" data-share-id="2611-24-exam-smartdevice" data-share-title="내신 시험 스마트기기 부정행위, 당일 전 과목 0점 권고"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-3px"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg> 공유하기</button></div>
 </article>
-<article class="nc" data-cat="수능" id="2611-20-csat-jeongsi">
+<article class="nc" data-cat="수능" data-debate="0" id="2611-20-csat-jeongsi">
   <div class="meta"><span class="cat">수능</span><time datetime="2026-11-20">2026. 11. 20.(금)</time><span class="src">한국일보</span></div>
   <h2>쉬운 수능, 정시 당락은 수학과 탐구가 가른다</h2>
   <p class="deck">국어·영어 변별력이 약해지면서 수학·탐구가 핵심 변수로 떠올랐다. 재수생 규모와 사탐 선택 급증도 등급에 영향을 준다.</p>
@@ -95,7 +115,7 @@ footer{margin-top:70px;padding:34px 0 50px;border-top:1px solid var(--line);font
   <div class="acts"><a class="orig" href="https://www.hankookilbo.com/news/article/A2026111913560005995" target="_blank" rel="noopener nofollow">원문 기사 보기 · 한국일보 →</a>
   <button type="button" class="shr" data-share-id="2611-20-csat-jeongsi" data-share-title="쉬운 수능, 정시 당락은 수학과 탐구가 가른다"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-3px"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg> 공유하기</button></div>
 </article>
-<article class="nc" data-cat="논술" id="2611-20-essay-strategy">
+<article class="nc" data-cat="논술" data-debate="0" id="2611-20-essay-strategy">
   <div class="meta"><span class="cat">논술</span><time datetime="2026-11-20">2026. 11. 20.(금)</time><span class="src">한국경제</span></div>
   <h2>남은 논술, 가채점으로 응시 여부부터 정한다</h2>
   <p class="deck">수시에 합격하면 정시에 지원할 수 없다. 가채점과 최저 기준을 맞춰 보고 볼 시험과 접을 시험을 나눠야 한다.</p>
@@ -104,7 +124,7 @@ footer{margin-top:70px;padding:34px 0 50px;border-top:1px solid var(--line);font
   <div class="acts"><a class="orig" href="https://www.hankyung.com/article/2026111960797" target="_blank" rel="noopener nofollow">원문 기사 보기 · 한국경제 →</a>
   <button type="button" class="shr" data-share-id="2611-20-essay-strategy" data-share-title="남은 논술, 가채점으로 응시 여부부터 정한다"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-3px"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg> 공유하기</button></div>
 </article>
-<article class="nc" data-cat="수능" id="2611-19-csat-level">
+<article class="nc" data-cat="수능" data-debate="0" id="2611-19-csat-level">
   <div class="meta"><span class="cat">수능</span><time datetime="2026-11-19">2026. 11. 19.(목)</time><span class="src">SBS</span></div>
   <h2>2027 수능, 국어는 쉬워지고 수학은 작년 수준이었다</h2>
   <p class="deck">지문 정보량이 줄어든 국어가 평이했다. 수학은 작년과 비슷하거나 다소 어려워 상위권을 가른다.</p>
@@ -113,7 +133,7 @@ footer{margin-top:70px;padding:34px 0 50px;border-top:1px solid var(--line);font
   <div class="acts"><a class="orig" href="https://news.sbs.co.kr/news/endPage.do?news_id=N1008854177" target="_blank" rel="noopener nofollow">원문 기사 보기 · SBS →</a>
   <button type="button" class="shr" data-share-id="2611-19-csat-level" data-share-title="2027 수능, 국어는 쉬워지고 수학은 작년 수준이었다"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-3px"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg> 공유하기</button></div>
 </article>
-<article class="nc" data-cat="논술" id="2611-19-essay-schedule">
+<article class="nc" data-cat="논술" data-debate="0" id="2611-19-essay-schedule">
   <div class="meta"><span class="cat">논술</span><time datetime="2026-11-19">2026. 11. 19.(목)</time><span class="src">한국경제</span></div>
   <h2>수능 다음 날부터 논술 시작, 12월 6일까지 이어진다</h2>
   <p class="deck">11월 21·22일 주말에 주요 대학 논술이 몰리고, 마지막은 12월 5~6일이다. 최저학력기준 충족 여부부터 따져야 한다.</p>
@@ -122,7 +142,7 @@ footer{margin-top:70px;padding:34px 0 50px;border-top:1px solid var(--line);font
   <div class="acts"><a class="orig" href="https://www.hankyung.com/article/2026111960797" target="_blank" rel="noopener nofollow">원문 기사 보기 · 한국경제 →</a>
   <button type="button" class="shr" data-share-id="2611-19-essay-schedule" data-share-title="수능 다음 날부터 논술 시작, 12월 6일까지 이어진다"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-3px"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg> 공유하기</button></div>
 </article>
-<article class="nc" data-cat="내신" id="2611-04-grade5">
+<article class="nc" data-cat="내신" data-debate="0" id="2611-04-grade5">
   <div class="meta"><span class="cat">내신</span><time datetime="2026-11-04">2026. 11. 4.(수)</time><span class="src">뉴스토마토</span></div>
   <h2>내신 5등급제 세 학기, &#x27;전 과목 1등급&#x27;은 1%대로 줄었다</h2>
   <p class="deck">과목이 늘수록 1등급 유지가 어려워져 변별력은 충분하다는 분석. 2.5등급은 중간이 아니라 상위 30% 안팎이다.</p>
@@ -131,7 +151,7 @@ footer{margin-top:70px;padding:34px 0 50px;border-top:1px solid var(--line);font
   <div class="acts"><a class="orig" href="https://newstomato.com/ReadNews.aspx?no=1319049" target="_blank" rel="noopener nofollow">원문 기사 보기 · 뉴스토마토 →</a>
   <button type="button" class="shr" data-share-id="2611-04-grade5" data-share-title="내신 5등급제 세 학기, &#x27;전 과목 1등급&#x27;은 1%대로 줄었다"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-3px"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg> 공유하기</button></div>
 </article>
-<article class="nc" data-cat="서·논술형" id="2609-22-school-essay">
+<article class="nc" data-cat="서·논술형" data-debate="0" id="2609-22-school-essay">
   <div class="meta"><span class="cat">서·논술형</span><time datetime="2026-09-22">2026. 9. 22.(화)</time><span class="src">파이낸셜뉴스 · MTN</span></div>
   <h2>학교 시험도 2027년부터 서·논술형이 커진다</h2>
   <p class="deck">서울은 AI 채점 지원으로 서·논술형 평가를 넓히고, 전남광주는 2027학년도 초5·6과 중1부터 서·논술형 평가를 시행한다.</p>
@@ -140,7 +160,7 @@ footer{margin-top:70px;padding:34px 0 50px;border-top:1px solid var(--line);font
   <div class="acts"><a class="orig" href="https://www.fnnews.com/news/202602101003488926" target="_blank" rel="noopener nofollow">원문 기사 보기 · 파이낸셜뉴스 · MTN →</a>
   <button type="button" class="shr" data-share-id="2609-22-school-essay" data-share-title="학교 시험도 2027년부터 서·논술형이 커진다"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-3px"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg> 공유하기</button></div>
 </article>
-<article class="nc" data-cat="서·논술형" id="2608-05-csat-essay">
+<article class="nc" data-cat="서·논술형" data-debate="0" id="2608-05-csat-essay">
   <div class="meta"><span class="cat">서·논술형</span><time datetime="2026-08-05">2026. 8. 5.(수)</time><span class="src">노컷뉴스</span></div>
   <h2>수능에 서·논술형 도입 검토, 2027년 3월 개편안 확정</h2>
   <p class="deck">국가교육위원회가 수능 전 과목 절대평가와 서·논술형 문항 도입을 공론화하고 있다. 내신 절대평가 전환도 함께 검토한다.</p>
@@ -149,7 +169,7 @@ footer{margin-top:70px;padding:34px 0 50px;border-top:1px solid var(--line);font
   <div class="acts"><a class="orig" href="https://nocutnews.co.kr/news/6558728" target="_blank" rel="noopener nofollow">원문 기사 보기 · 노컷뉴스 →</a>
   <button type="button" class="shr" data-share-id="2608-05-csat-essay" data-share-title="수능에 서·논술형 도입 검토, 2027년 3월 개편안 확정"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-3px"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg> 공유하기</button></div>
 </article>
-<article class="nc" data-cat="교육정책" id="2607-29-record">
+<article class="nc" data-cat="교육정책" data-debate="0" id="2607-29-record">
   <div class="meta"><span class="cat">교육정책</span><time datetime="2026-07-29">2026. 7. 29.(수)</time><span class="src">뉴시스</span></div>
   <h2>학생부를 영업에 쓰면 처벌, 7월 29일부터 시행</h2>
   <p class="deck">학원·컨설팅 업체가 학생부를 수집해 영업에 활용하면 5년 이하 징역 또는 5천만 원 이하 벌금. 무료 상담도 영업 목적이면 해당될 수 있다.</p>
@@ -158,7 +178,7 @@ footer{margin-top:70px;padding:34px 0 50px;border-top:1px solid var(--line);font
   <div class="acts"><a class="orig" href="https://www.newsis.com/view/NISX20260728_0003726360" target="_blank" rel="noopener nofollow">원문 기사 보기 · 뉴시스 →</a>
   <button type="button" class="shr" data-share-id="2607-29-record" data-share-title="학생부를 영업에 쓰면 처벌, 7월 29일부터 시행"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-3px"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg> 공유하기</button></div>
 </article>
-<article class="nc" data-cat="내신" id="2607-28-smallschool">
+<article class="nc" data-cat="내신" data-debate="0" id="2607-28-smallschool">
   <div class="meta"><span class="cat">내신</span><time datetime="2026-07-28">2026. 7. 28.(화)</time><span class="src">뉴시스</span></div>
   <h2>5등급제로 바뀌어도 작은 학교에선 1등급이 한 명도 안 나온다</h2>
   <p class="deck">사교육걱정없는세상이 학교알리미 공시를 분석한 결과, 고2 11개교·고1 9개교에서 1등급 &#x27;0명&#x27;.</p>
@@ -167,7 +187,7 @@ footer{margin-top:70px;padding:34px 0 50px;border-top:1px solid var(--line);font
   <div class="acts"><a class="orig" href="https://www.newsis.com/view/NISX20260728_0003726122" target="_blank" rel="noopener nofollow">원문 기사 보기 · 뉴시스 →</a>
   <button type="button" class="shr" data-share-id="2607-28-smallschool" data-share-title="5등급제로 바뀌어도 작은 학교에선 1등급이 한 명도 안 나온다"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-3px"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg> 공유하기</button></div>
 </article>
-<article class="nc" data-cat="대입" id="2605-08-jeongsi">
+<article class="nc" data-cat="대입" data-debate="0" id="2605-08-jeongsi">
   <div class="meta"><span class="cat">대입</span><time datetime="2026-05-08">2026. 5. 8.(금)</time><span class="src">한국경제 생글생글</span></div>
   <h2>2028 대입, 서울대·연세대 정시 비율 크게 줄었다</h2>
   <p class="deck">서울대 정시 41.5%→34.3%, 연세대 43.1%→33.8%. 고려대는 40%대를 유지했다.</p>
@@ -181,7 +201,8 @@ footer{margin-top:70px;padding:34px 0 50px;border-top:1px solid var(--line);font
 </main>
 <script>
 (function(){var f='전체',q='';var cards=[].slice.call(document.querySelectorAll('.nc'));
-function run(){var n=0;cards.forEach(function(c){var ok=(f==='전체'||c.getAttribute('data-cat')===f)&&(!q||c.textContent.indexOf(q)>=0);c.style.display=ok?'':'none';if(ok)n++});document.getElementById('empty').style.display=n?'none':'block'}
+function run(){var n=0;cards.forEach(function(c){var ok=(f==='전체'||(f==='토론'?c.getAttribute('data-debate')==='1':c.getAttribute('data-cat')===f))&&(!q||c.textContent.indexOf(q)>=0);c.style.display=ok?'':'none';if(ok)n++});document.getElementById('empty').style.display=n?'none':'block'}
+[].forEach.call(document.querySelectorAll('.ser'),function(b){b.onclick=function(){var i=document.querySelector('.q');i.value=b.getAttribute('data-ser');i.dispatchEvent(new Event('input'));i.scrollIntoView({block:'center'})}});
 [].forEach.call(document.querySelectorAll('.chip'),function(b){b.onclick=function(){f=b.getAttribute('data-f');[].forEach.call(document.querySelectorAll('.chip'),function(x){x.setAttribute('aria-pressed',x===b?'true':'false')});run()}});
 document.querySelector('.q').addEventListener('input',function(e){q=e.target.value.trim();run()});
 /* 공유하기 — 카카오톡 · 네이버 블로그 · X · 스레드 · 인스타그램 · 링크 복사 */

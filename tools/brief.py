@@ -5,7 +5,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.realpath(__file__)))  # 저장소
 
 E = html.escape
 items = sorted(json.load(open(os.path.join(ROOT, 'data', 'news.json'), encoding='utf8')), key=lambda x: x['date'], reverse=True)
-CATS = ['전체', '수능', '논술', '서·논술형', '대입', '고입', '내신', '교육정책']
+CATS = ['전체', '수능', '논술', '서·논술형', '대입', '고입', '내신', '교육정책', '시사', '토론']  # '토론'은 분류가 아니라 debate:true 기사 모아 보기
 WD = '월화수목금토일'
 SITE = 'https://sophosedu.co.kr/brief.html'
 # 저널 구독하기 단추: 알림톡 발송을 켠 뒤(ALIMTALK_MODE=live) True 로 바꾼다. 그전에는 숨긴다.
@@ -22,8 +22,10 @@ def kdate(d):
 
 def card(x):
     pts = ''.join(f'<li>{E(p)}</li>' for p in x['points'])
-    return f'''<article class="nc" data-cat="{E(x['cat'])}" id="{E(x['id'])}">
-  <div class="meta"><span class="cat">{E(x['cat'])}</span><time datetime="{x['date']}">{kdate(x['date'])}</time><span class="src">{E(x['source'])}</span></div>
+    dbt = '<span class="dbt" title="수업 토론 주제">토론</span>' if x.get('debate') else ''
+    ser = f'<button type="button" class="ser" data-ser="{E(x["series"])}" title="같은 연속 보도만 보기">연속 · {E(x["series"])}</button>' if x.get('series') else ''
+    return f'''<article class="nc" data-cat="{E(x['cat'])}" data-debate="{1 if x.get('debate') else 0}" id="{E(x['id'])}">
+  <div class="meta"><span class="cat">{E(x['cat'])}</span>{dbt}{ser}<time datetime="{x['date']}">{kdate(x['date'])}</time><span class="src">{E(x['source'])}</span></div>
   <h2>{E(x['title'])}</h2>
   <p class="deck">{E(x['deck'])}</p>
   <div class="three"><p class="lab">세 줄 요약</p><ol>{pts}</ol></div>
@@ -75,6 +77,8 @@ a{{color:inherit}}h1,h2{{text-wrap:balance}}p,li{{text-wrap:pretty}}
 .q{{font:inherit;font-size:15px;padding:9px 16px;border:1px solid var(--line);border-radius:999px;background:#fff;min-width:220px}}
 .nc{{padding:40px 0 36px;border-bottom:1px solid var(--line)}}
 .meta{{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;font-size:14px;color:var(--muted)}}
+.dbt{{padding:1px 8px;border:1px solid var(--wine2);color:var(--wine2);font-weight:700;font-size:12px;border-radius:3px}}
+.ser{{font:inherit;font-size:12px;padding:1px 8px;border:0;border-radius:3px;background:#F1E3C3;color:#5C1A28;cursor:pointer}}
 .cat{{padding:1px 10px;background:var(--ivory);border:1px solid var(--line);color:var(--wine2);font-weight:700;font-size:13px}}
 .nc h2{{margin:14px 0 0;font-family:var(--serif);font-size:clamp(25px,3vw,32px);line-height:1.38;color:var(--ink);letter-spacing:-.02em}}
 .deck{{margin:12px 0 0;font-size:17.5px;color:var(--wine2);font-weight:500;line-height:1.7}}
@@ -115,7 +119,8 @@ footer{{margin-top:70px;padding:34px 0 50px;border-top:1px solid var(--line);fon
 </main>
 <script>
 (function(){{var f='전체',q='';var cards=[].slice.call(document.querySelectorAll('.nc'));
-function run(){{var n=0;cards.forEach(function(c){{var ok=(f==='전체'||c.getAttribute('data-cat')===f)&&(!q||c.textContent.indexOf(q)>=0);c.style.display=ok?'':'none';if(ok)n++}});document.getElementById('empty').style.display=n?'none':'block'}}
+function run(){{var n=0;cards.forEach(function(c){{var ok=(f==='전체'||(f==='토론'?c.getAttribute('data-debate')==='1':c.getAttribute('data-cat')===f))&&(!q||c.textContent.indexOf(q)>=0);c.style.display=ok?'':'none';if(ok)n++}});document.getElementById('empty').style.display=n?'none':'block'}}
+[].forEach.call(document.querySelectorAll('.ser'),function(b){{b.onclick=function(){{var i=document.querySelector('.q');i.value=b.getAttribute('data-ser');i.dispatchEvent(new Event('input'));i.scrollIntoView({{block:'center'}})}}}});
 [].forEach.call(document.querySelectorAll('.chip'),function(b){{b.onclick=function(){{f=b.getAttribute('data-f');[].forEach.call(document.querySelectorAll('.chip'),function(x){{x.setAttribute('aria-pressed',x===b?'true':'false')}});run()}}}});
 document.querySelector('.q').addEventListener('input',function(e){{q=e.target.value.trim();run()}});
 /* 공유하기 — 카카오톡 · 네이버 블로그 · X · 스레드 · 인스타그램 · 링크 복사 */

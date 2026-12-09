@@ -3,7 +3,7 @@
 import os, re, sys, subprocess, json, datetime
 ROOT = os.path.dirname(os.path.dirname(os.path.realpath(__file__)))
 B = os.path.join(ROOT, 'tools', 'brief.py')
-CATS = ['수능', '논술', '서·논술형', '대입', '고입', '내신', '교육정책']
+CATS = ['수능', '논술', '서·논술형', '대입', '고입', '내신', '교육정책', '시사']
 
 # 1) news.json 점검
 items = json.load(open(os.path.join(ROOT, 'data', 'news.json'), encoding='utf8'))
