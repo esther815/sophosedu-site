@@ -1161,7 +1161,7 @@ footer .bar{margin-top:56px;height:12px}
     <div>
       <p class="legal">교습과정 운영 주니어솔로몬학원 · <span class="nowrap">학원 등록번호 중부교육지원청 제3336호</span> · 교습과정 <span class="nowrap">학교교과교습학원 보습 · 논술</span> · 교습비 <a href="https://juniorsolomon.com/fees.html" target="_blank" rel="noopener">교습비 안내 보기</a><br>입시 컨설팅 소포스에듀 · 대표 장화연 · <a href="https://juniorsolomon.com/privacy.html" target="_blank" rel="noopener">개인정보처리방침</a></p>
       <p class="copy">© 소포스에듀. 무단 복제·전재·배포·변형 및 생성형 AI를 이용한 학습·분석·유사·파생 콘텐츠 제작을 금합니다.<br>위반 시 관련 법령에 따른 책임을 물을 수 있습니다. · <span class="nowrap">주니어솔로몬®(상표등록 제40-1582862호)</span></p>
-      <p class="flinks"><a href="https://sophosedu.co.kr/member.html">회원 서재</a><a href="https://sophosedu.co.kr/director.html" id="dir-link" hidden>원장실</a></p>
+      <p class="flinks"><a href="https://sophosedu.co.kr/member.html">회원 서재</a><a href="https://sophosedu.co.kr/room.html" id="dir-link" hidden>원장실</a></p>
       <script>try{if(localStorage.getItem('sp_adm')==='1')document.getElementById('dir-link').hidden=false}catch(e){}</script>
     </div>
   </div>
@@ -1303,7 +1303,7 @@ footer .bar{margin-top:56px;height:12px}
     b.style.cssText='position:fixed;left:0;right:0;bottom:0;z-index:80;background:rgba(251,247,240,.96);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-top:1px solid #E7DCC8;padding:10px 14px calc(10px + env(safe-area-inset-bottom));font-family:"Noto Sans KR",sans-serif';
     var main='flex:1 1 0;min-height:50px;border-radius:999px;border:1px solid #3E111B;background:#3E111B;color:#F1E3C3;font-weight:600;font-size:15px;font-family:inherit;display:flex;align-items:center;justify-content:center;text-decoration:none;letter-spacing:.01em;padding:0;margin:0;box-shadow:none'.split(';').map(function(x){return x?x+'!important':''}).join(';');
     b.innerHTML=on()
-      ? '<div style="display:flex;max-width:520px;margin:0 auto"><a href="'+(adm()?'/director.html':'/member.html')+'" style="'+main+'">✦ '+(adm()?'원장실로 들어가기':'내 화면으로 들어가기')+'</a></div>'
+      ? '<div style="display:flex;max-width:520px;margin:0 auto"><a href="'+(adm()?'/room.html':'/member.html')+'" style="'+main+'">✦ '+(adm()?'원장실로 들어가기':'내 화면으로 들어가기')+'</a></div>'
       : '<div style="text-align:center;font-size:12.5px;color:#8A6A3E;margin-bottom:8px">재원생 가족과 선생님은 여기서 들어갑니다</div><div style="display:flex;max-width:520px;margin:0 auto"><a href="/member.html" style="'+main+'">✦ 회원 서재로 들어가기</a></div>';
     document.body.appendChild(b);
     var h=b.offsetHeight;document.body.style.paddingBottom=(h+8)+'px';

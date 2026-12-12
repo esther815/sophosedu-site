@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>원장실 앱 | 소포스에듀</title>
+<meta name="robots" content="noindex,nofollow">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://gyuuimwalbxsocnamtqk.supabase.co wss://gyuuimwalbxsocnamtqk.supabase.co; frame-ancestors 'none'; base-uri 'self'">
+<meta name="theme-color" content="#3E111B">
+<link rel="icon" type="image/png" href="img/director-32-v2.png">
+<link rel="apple-touch-icon" href="img/director-touch-icon-v2.png">
+<link rel="manifest" href="director.webmanifest">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="원장실">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@600;700&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--wine:#3E111B;--wine2:#5C1A28;--rose:#B8404D;--gold:#A9824A;--gold-l:#D9BE8A;--gold-p:#F1E3C3;--ink:#271B1D;--text:#3B2E31;--muted:#76666A;--line:#E4D7C4;--paper:#FBF7F0;--ok:#3F7A52;--no:#C0392B}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--paper);color:var(--text);font-family:'Noto Sans KR',sans-serif;font-size:15px;line-height:1.55;-webkit-text-size-adjust:100%}
+button,input,select,textarea{font:inherit;color:inherit}
+.app{max-width:560px;margin:0 auto;padding:0 16px calc(96px + env(safe-area-inset-bottom))}
+.hd{position:sticky;top:0;z-index:5;background:var(--wine);color:#fff;padding:calc(12px + env(safe-area-inset-top)) 16px 14px}
+.hd .w{max-width:560px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.hd .k{margin:0;font-size:11px;letter-spacing:.18em;color:var(--gold-l)}
+.hd h1{margin:2px 0 0;font:700 20px 'Noto Serif KR',serif;letter-spacing:-.01em}
+.hd .rf{all:unset;cursor:pointer;font-size:13px;color:var(--gold-p);border:1px solid rgba(217,190,138,.5);border-radius:999px;padding:6px 12px}
+.hello{margin:18px 0 4px;font-size:13px;color:var(--muted)}
+.big{margin:0 0 14px;font:700 21px 'Noto Serif KR',serif;color:var(--ink)}
+.sec{margin:22px 0 10px;font-size:12px;letter-spacing:.12em;color:var(--gold);font-weight:700}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin:0 0 10px}
+.tiles{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.tile{all:unset;box-sizing:border-box;cursor:pointer;background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px 16px}
+.tile b{display:block;font:700 26px 'Noto Serif KR',serif;color:var(--wine2)}
+.tile span{font-size:13px;color:var(--muted)}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.sub{font-size:13px;color:var(--muted)}
+.tag{display:inline-block;font-size:11.5px;font-weight:700;padding:2px 8px;border-radius:999px;background:var(--gold-p);color:var(--wine2);white-space:nowrap}
+.tag.g{background:#EEE9EE;color:var(--muted)}.tag.r{background:#FBE3E3;color:var(--no)}.tag.o{background:#E3F1E7;color:var(--ok)}
+.tch{display:flex;gap:12px;align-items:center}
+.tch i{flex:none;width:42px;height:42px;border-radius:50%;background:var(--wine2);color:var(--gold-p);display:grid;place-items:center;font:700 15px 'Noto Serif KR',serif;font-style:normal}
+.cls{all:unset;box-sizing:border-box;display:block;width:100%;cursor:pointer}
+.cls h3{margin:0;font-size:15.5px;color:var(--ink)}
+.roster{margin-top:12px;border-top:1px solid var(--line);padding-top:8px}
+.roster div{display:flex;justify-content:space-between;gap:8px;padding:6px 0;font-size:14px;border-bottom:1px dashed #EFE6D8}
+.roster div:last-child{border-bottom:0}
+.dots{letter-spacing:1px;font-size:12px;white-space:nowrap}.dots .o{color:var(--ok)}.dots .x{color:var(--no)}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 12px}
+.chip{all:unset;cursor:pointer;font-size:13px;font-weight:700;padding:6px 12px;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--muted)}
+.chip.on{background:var(--wine2);border-color:var(--wine2);color:var(--gold-p)}
+.q{width:100%;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:#fff;margin:0 0 10px}
+.stu{all:unset;box-sizing:border-box;display:block;width:100%;cursor:pointer}
+.more{margin-top:10px;border-top:1px solid var(--line);padding-top:10px;font-size:14px}
+.more a{color:var(--wine2);font-weight:700}
+.btn{all:unset;box-sizing:border-box;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 18px;border-radius:999px;background:var(--wine2);color:#fff;font-weight:700;font-size:14.5px}
+.btn.l{background:#fff;color:var(--wine2);border:1px solid var(--wine2)}.btn.s{min-height:36px;padding:0 14px;font-size:13px}
+.fm{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.fm label{font-size:12px;color:var(--muted);display:block}
+.fm .w2{grid-column:1/-1}
+.fm input,.fm select,.fm textarea{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:#fff;margin-top:2px}
+.fm textarea{min-height:84px;resize:vertical}
+.due{color:var(--no);font-weight:700}
+.empty{text-align:center;color:var(--muted);padding:30px 0}
+.deny{text-align:center;padding:60px 10px;color:var(--muted)}
+.tab{position:fixed;left:50%;transform:translateX(-50%);bottom:0;z-index:6;width:min(100%,560px);display:flex;background:rgba(255,255,255,.97);border-top:1px solid var(--line);padding:6px 0 calc(6px + env(safe-area-inset-bottom))}
+.tab button,.tab a{all:unset;box-sizing:border-box;flex:1;text-align:center;cursor:pointer;font-size:11.5px;color:var(--muted);padding:4px 0;text-decoration:none}
+.tab svg{display:block;width:24px;height:24px;margin:0 auto 2px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;opacity:.6}
+.tab .on{color:var(--wine2);font-weight:700}.tab .on svg{opacity:1}
+.toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 18px;border-radius:999px;font-size:14px;z-index:9;opacity:0;transition:opacity .2s;pointer-events:none}
+.toast.on{opacity:1}
+</style>
+</head>
+<body>
+<header class="hd"><div class="w"><div><p class="k">SOPHOS · DIRECTOR'S ROOM</p><h1 id="ttl">원장실</h1></div><button type="button" class="rf" id="rf">새로고침</button></div></header>
+<main class="app" id="m"><p class="empty">불러오는 중…</p></main>
+<nav class="tab" id="tab" hidden></nav>
+<div class="toast" id="toast"></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+(function(){
+'use strict';
+var sb=window.supabase.createClient('https://gyuuimwalbxsocnamtqk.supabase.co','sb_publishable_Kj2bX4fe9CRSkhvGzBbaJw_y1ZqkjOz');
+var M=document.getElementById('m'), TAB=document.getElementById('tab');
+// 소포스 강사진 (원장님 지정 2026-12-12). 메이크에듀 자료 중 이 네 분의 중·고등 반만 불러온다.
+var TEACHERS=[['이대건','국어'],['김영관','수학'],['박효정','내신'],['하정빈','글쓰기']];
+var CONSULT={name:'이하련',title:'컨설팅 실장'};
+var STAGES=['문의','상담 예약','상담 완료','레벨 테스트','등록','보류'];
+var WD=['일','월','화','수','목','금','토'];
+var D=null, S={tab:'home',open:null,grade:'all',q:'',stage:'진행',edit:null};
+var I={home:'<path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/>',cls:'<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M8 4v16"/>',stu:'<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.5a3.5 3.5 0 0 1 0 7M18 14.5a6 6 0 0 1 3.5 5.5"/>',con:'<path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12h5"/>',dir:'<path d="M4 20V9l8-5 8 5v11M9 20v-6h6v6"/>'};
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function toast(t){var e=document.getElementById('toast');e.textContent=t;e.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(function(){e.classList.remove('on')},1800)}
+function kst(){return new Date(Date.now()+9*3600e3)}
+function ymd(d){return d.toISOString().slice(0,10)}
+function md(s){if(!s)return '';var p=String(s).slice(0,10).split('-');var d=new Date(Date.UTC(+p[0],+p[1]-1,+p[2]));return (+p[1])+'/'+(+p[2])+'('+WD[d.getUTCDay()]+')'}
+function hm(t){return t?String(t).slice(0,5):''}
+function short(n){return String(n).replace(/^\[내신\]\s*/,'내신 · ').replace(/소포스에듀\s*/,'').replace(/^\[2027 겨울\s*방학 특강\]\s*/,'겨울특강 · ').trim()}
+function subj(t){for(var i=0;i<TEACHERS.length;i++)if(TEACHERS[i][0]===t)return TEACHERS[i][1];return ''}
+function gradeKey(g){g=g||'';if(/^중1/.test(g))return '중1';if(/^중2/.test(g))return '중2';if(/^중3/.test(g))return '중3';if(/^고/.test(g))return '고등';return '기타'}
+function gradeRank(g){var m={'고등':0,'중3':1,'중2':2,'중1':3};return m[gradeKey(g)]!=null?m[gradeKey(g)]:4}
+function clsById(id){for(var i=0;i<D.classes.length;i++)if(D.classes[i].me_id===id)return D.classes[i];return null}
+function attOf(sid,cid){return D.att.filter(function(a){return a.student_id===sid&&(!cid||a.class_id===cid)})}
+function dots(list){return '<span class="dots">'+list.slice(0,6).reverse().map(function(a){return a.status==='출석'?'<span class="o">●</span>':a.status==='결석'?'<span class="x">●</span>':'○'}).join('')+'</span>'}
+function stuOf(cid){return D.students.filter(function(s){return (s.classes||[]).indexOf(cid)>=0}).sort(function(a,b){return gradeRank(a.grade)-gradeRank(b.grade)||a.name.localeCompare(b.name,'ko')})}
+function absWeek(){var from=ymd(new Date(kst().getTime()-6*864e5));return D.att.filter(function(a){return a.status==='결석'&&a.day>=from}).length}
+function live(){return (D.consults||[]).filter(function(c){return c.stage!=='등록'&&c.stage!=='보류'})}
+function dueList(){var t=D.today;return live().filter(function(c){return c.next_on&&c.next_on<=t})}
+
+function tabs(){
+  var T=[['home','홈',I.home],['cls','반',I.cls],['stu','학생',I.stu]];
+  if(D.role!=='teacher')T.push(['con','컨설팅',I.con]);
+  var h=T.map(function(x){return '<button type="button" data-tab="'+x[0]+'" class="'+(S.tab===x[0]?'on':'')+'"><svg viewBox="0 0 24 24">'+x[2]+'</svg>'+x[1]+'</button>'}).join('');
+  if(D.role==='admin')h+='<a href="director.html"><svg viewBox="0 0 24 24">'+I.dir+'</svg>사이트 현황</a>';
+  TAB.innerHTML=h;TAB.hidden=false;
+}
+function home(){
+  var t=kst(), wd=t.getUTCDay(), h='';
+  var who=D.role==='admin'?'원장님, 오늘 현황입니다':D.role==='consult'?CONSULT.name+' 실장님, 오늘 상담입니다':esc(D.me||'')+' 선생님, 오늘도 수고 많으십니다';
+  h+='<p class="hello">'+md(D.today)+' · 소포스에듀</p><p class="big">'+who+'</p>';
+  var today=D.classes.filter(function(c){return c.weekday===wd}).sort(function(a,b){return (a.starts||'')<(b.starts||'')?-1:1});
+  h+='<div class="tiles">'+
+    '<button class="tile" data-tab="stu"><b>'+D.students.filter(function(s){return s.status==='재원'}).length+'</b><span>재원 학생</span></button>'+
+    '<button class="tile" data-tab="cls"><b>'+D.classes.length+'</b><span>운영 반</span></button>'+
+    '<button class="tile" data-tab="stu"><b>'+absWeek()+'</b><span>최근 7일 결석</span></button>'+
+    (D.role!=='teacher'?'<button class="tile" data-tab="con"><b>'+live().length+'</b><span>진행 중 상담'+(dueList().length?' · <em class="due">오늘 연락 '+dueList().length+'</em>':'')+'</span></button>':'<button class="tile" data-tab="cls"><b>'+today.length+'</b><span>오늘 수업</span></button>')+
+  '</div>';
+  h+='<p class="sec">오늘 수업 · '+WD[wd]+'요일</p>';
+  h+=today.length?today.map(function(c){return '<div class="card"><div class="row"><div><b>'+esc(short(c.name))+'</b><div class="sub">'+esc(c.teacher)+' · '+hm(c.starts)+'</div></div><span class="tag">'+c.n+(c.cap?'/'+c.cap:'')+'명</span></div></div>'}).join(''):'<div class="card sub">오늘은 정규 수업이 없습니다.</div>';
+  if(D.role!=='teacher'){
+    h+='<p class="sec">강사진</p>';
+    h+=TEACHERS.map(function(x){var cs=D.classes.filter(function(c){return c.teacher===x[0]});var n={};cs.forEach(function(c){stuOf(c.me_id).forEach(function(s){n[s.me_id]=1})});
+      return '<div class="card tch"><i>'+x[0].slice(1)+'</i><div style="flex:1"><b>'+x[0]+'</b> <span class="sub">'+x[1]+'</span><div class="sub">'+(cs.length?'반 '+cs.length+'개 · 학생 '+Object.keys(n).length+'명':'메이크에듀에 등록된 중·고등 반이 아직 없습니다')+'</div></div></div>'}).join('')+
+      '<div class="card tch"><i>'+CONSULT.name.slice(1)+'</i><div style="flex:1"><b>'+CONSULT.name+'</b> <span class="sub">'+CONSULT.title+'</span><div class="sub">진행 중 상담 '+live().length+'건</div></div></div>';
+  }
+  h+='<p class="sub" style="margin-top:16px">메이크에듀 동기화: '+(D.synced?esc(new Date(D.synced).toLocaleString('ko-KR',{timeZone:'Asia/Seoul',month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit'})):'—')+'</p>';
+  return h;
+}
+function classes(){
+  var h='<p class="hello">메이크에듀 반 · 소포스 강사진</p><p class="big">반별 현황</p>';
+  var T=D.role==='teacher'?[[D.me,subj(D.me)]]:TEACHERS;
+  T.forEach(function(x){
+    var cs=D.classes.filter(function(c){return c.teacher===x[0]});
+    h+='<p class="sec">'+esc(x[1]||'')+' · '+esc(x[0])+'</p>';
+    if(!cs.length){h+='<div class="card sub">메이크에듀에 등록된 중·고등 반이 없습니다.</div>';return}
+    cs.forEach(function(c){var op=S.open==='c:'+c.me_id;
+      h+='<div class="card"><button type="button" class="cls" data-open="c:'+esc(c.me_id)+'"><div class="row"><div><h3>'+esc(short(c.name))+'</h3><div class="sub">'+(c.weekday!=null?WD[c.weekday]+' '+hm(c.starts):'요일 미정')+'</div></div><span class="tag'+(c.cap&&c.n>=c.cap?' r':'')+'">'+c.n+(c.cap?'/'+c.cap:'')+'명</span></div></button>';
+      if(op){var st=stuOf(c.me_id);h+='<div class="roster">'+(st.length?st.map(function(s){return '<div><span>'+esc(s.name)+' <span class="sub">'+esc(s.grade||'')+' '+esc(s.school||'')+'</span></span>'+dots(attOf(s.me_id,c.me_id))+'</div>'}).join(''):'<div class="sub">등록 학생 없음</div>')+'</div><p class="sub" style="margin:6px 0 0">● 최근 출결(왼쪽이 오래된 것) · <span style="color:var(--ok)">출석</span> · <span style="color:var(--no)">결석</span></p>'}
+      h+='</div>'});
+  });
+  return h;
+}
+function students(){
+  var G=['all','중1','중2','중3','고등','기타'], q=S.q.trim();
+  var L=D.students.filter(function(s){return (S.grade==='all'||gradeKey(s.grade)===S.grade)&&(!q||(s.name+' '+(s.school||'')).indexOf(q)>=0)})
+    .sort(function(a,b){return gradeRank(a.grade)-gradeRank(b.grade)||a.name.localeCompare(b.name,'ko')});
+  var h='<p class="hello">재원·휴원 학생 '+D.students.length+'명</p><p class="big">학생 관리</p>';
+  h+='<input class="q" id="q" type="search" placeholder="이름·학교 검색" value="'+esc(S.q)+'">';
+  h+='<div class="chips">'+G.map(function(g){return '<button type="button" class="chip'+(S.grade===g?' on':'')+'" data-grade="'+g+'">'+(g==='all'?'전체':g)+'</button>'}).join('')+'</div>';
+  if(!L.length)return h+'<p class="empty">해당 학생이 없습니다.</p>';
+  L.forEach(function(s){var op=S.open==='s:'+s.me_id, at=attOf(s.me_id), ab=at.filter(function(a){return a.status==='결석'}).length;
+    h+='<div class="card"><button type="button" class="stu" data-open="s:'+esc(s.me_id)+'"><div class="row"><div><b>'+esc(s.name)+'</b> <span class="sub">'+esc(s.grade||'')+' · '+esc(s.school||'')+'</span><div class="sub">'+(s.classes||[]).map(function(id){var c=clsById(id);return c?esc(c.teacher+' '+subj(c.teacher)):''}).filter(Boolean).join(' · ')+'</div></div><div style="text-align:right">'+(s.status!=='재원'?'<span class="tag g">'+esc(s.status||'')+'</span><br>':'')+dots(at)+(ab?'<div class="sub" style="color:var(--no)">결석 '+ab+'</div>':'')+'</div></div></button>';
+    if(op){h+='<div class="more">'+(s.classes||[]).map(function(id){var c=clsById(id);return c?'<div>· '+esc(short(c.name))+' <span class="sub">'+esc(c.teacher)+'</span></div>':''}).join('')+
+      (s.joined_on?'<div class="sub" style="margin-top:6px">등록일 '+md(s.joined_on)+'</div>':'')+
+      (s.phone?'<div style="margin-top:8px">보호자 <a href="tel:'+esc(String(s.phone).replace(/[^0-9]/g,''))+'">'+esc(s.phone)+'</a></div>':'')+
+      '<div class="sub" style="margin-top:8px">최근 6주 출결: '+(at.length?at.map(function(a){return md(a.day)+' '+esc(a.status)}).join(', '):'기록 없음')+'</div></div>'}
+    h+='</div>'});
+  return h;
+}
+function form(c){c=c||{};
+  function opt(a,v){return a.map(function(x){return '<option'+(x===v?' selected':'')+'>'+x+'</option>'}).join('')}
+  return '<form class="card fm" id="cf" data-id="'+(c.id||'')+'">'+
+   '<div><label>학생 이름*</label><input name="student_name" required maxlength="30" value="'+esc(c.student_name)+'"></div>'+
+   '<div><label>학년</label><select name="grade">'+opt(['','초6','중1','중2','중3','고1','고2','고3','N수'],c.grade||'')+'</select></div>'+
+   '<div><label>학교</label><input name="school" maxlength="30" value="'+esc(c.school)+'"></div>'+
+   '<div><label>연락처</label><input name="phone" type="tel" maxlength="20" value="'+esc(c.phone)+'"></div>'+
+   '<div><label>희망 과목</label><select name="subject">'+opt(['','국어','수학','내신','글쓰기','국어·수학','입시 컨설팅'],c.subject||'')+'</select></div>'+
+   '<div><label>단계</label><select name="stage">'+opt(STAGES,c.stage||'문의')+'</select></div>'+
+   '<div class="w2"><label>다음 연락일</label><input name="next_on" type="date" value="'+esc(c.next_on||'')+'"></div>'+
+   '<div class="w2"><label>상담 메모</label><textarea name="memo" maxlength="2000">'+esc(c.memo)+'</textarea></div>'+
+   '<div class="w2 row"><span>'+(c.id?'<button type="button" class="btn l s" data-cdel="'+c.id+'">지우기</button>':'')+'</span><span style="display:flex;gap:8px"><button type="button" class="btn l s" data-ccancel>취소</button><button class="btn s">저장</button></span></div></form>';
+}
+function consult(){
+  var F=['진행','오늘 연락'].concat(STAGES), L=D.consults||[];
+  var h='<p class="hello">'+CONSULT.title+' · '+CONSULT.name+'</p><p class="big">소포스 컨설팅</p>';
+  h+='<div class="row" style="margin:0 0 12px"><span class="sub">진행 '+live().length+'건 · 등록 '+L.filter(function(c){return c.stage==='등록'}).length+'건</span>'+(S.edit==='new'?'':'<button type="button" class="btn s" data-cnew>+ 새 상담</button>')+'</div>';
+  if(S.edit==='new')h+=form();
+  h+='<div class="chips">'+F.map(function(f){return '<button type="button" class="chip'+(S.stage===f?' on':'')+'" data-stage="'+f+'">'+f+'</button>'}).join('')+'</div>';
+  var R=S.stage==='진행'?live():S.stage==='오늘 연락'?dueList():L.filter(function(c){return c.stage===S.stage});
+  if(!R.length)return h+'<p class="empty">'+(L.length?'해당 상담이 없습니다.':'아직 기록된 상담이 없습니다. 「+ 새 상담」으로 첫 기록을 남겨 주세요.')+'</p>';
+  R.forEach(function(c){
+    if(S.edit===String(c.id)){h+=form(c);return}
+    var due=c.next_on&&c.next_on<=D.today&&c.stage!=='등록'&&c.stage!=='보류';
+    h+='<div class="card"><button type="button" class="stu" data-cedit="'+c.id+'"><div class="row"><div><b>'+esc(c.student_name)+'</b> <span class="sub">'+esc(c.grade||'')+' '+esc(c.school||'')+'</span><div class="sub">'+esc(c.subject||'과목 미정')+(c.next_on?' · <span class="'+(due?'due':'')+'">다음 연락 '+md(c.next_on)+'</span>':'')+'</div></div><span class="tag'+(c.stage==='등록'?' o':c.stage==='보류'?' g':'')+'">'+esc(c.stage)+'</span></div>'+(c.memo?'<div class="sub" style="margin-top:6px;white-space:pre-line">'+esc(String(c.memo).slice(0,120))+'</div>':'')+'</button>'+
+      (c.phone?'<div class="more"><a href="tel:'+esc(String(c.phone).replace(/[^0-9]/g,''))+'">'+esc(c.phone)+'</a> <span class="sub">· 최근 수정 '+md(c.updated_at)+'</span></div>':'')+'</div>'});
+  return h;
+}
+function render(){
+  if(!D)return;tabs();
+  M.innerHTML=S.tab==='cls'?classes():S.tab==='stu'?students():S.tab==='con'&&D.role!=='teacher'?consult():home();
+  document.getElementById('ttl').textContent={home:'원장실',cls:'반',stu:'학생',con:'컨설팅'}[S.tab]||'원장실';
+  if(D.role!=='admin'&&S.tab==='home')document.getElementById('ttl').textContent=D.role==='consult'?'컨설팅실':'강사실';
+}
+function load(){
+  return sb.rpc('sp_room_data').then(function(r){
+    if(r.error||!r.data||!r.data.role){M.innerHTML='<p class="deny">원장님·소포스 강사·컨설팅 실장 계정으로만 열 수 있습니다.<br><br><a href="member.html">회원 서재로 가기</a></p>';TAB.hidden=true;return}
+    D=r.data;D.classes=D.classes||[];D.students=D.students||[];D.att=D.att||[];render();
+  });
+}
+document.addEventListener('click',function(e){
+  var el=e.target.closest('[data-tab],[data-open],[data-grade],[data-stage],[data-cnew],[data-cedit],[data-ccancel],[data-cdel],#rf');if(!el)return;
+  if(el.id==='rf'){load().then(function(){toast('새로 불러왔습니다')});return}
+  if(el.dataset.tab){S.tab=el.dataset.tab;S.open=null;S.edit=null;render();window.scrollTo(0,0);return}
+  if(el.dataset.open){S.open=S.open===el.dataset.open?null:el.dataset.open;render();return}
+  if(el.dataset.grade){S.grade=el.dataset.grade;render();return}
+  if(el.dataset.stage){S.stage=el.dataset.stage;render();return}
+  if(el.hasAttribute('data-cnew')){S.edit='new';render();return}
+  if(el.dataset.cedit){S.edit=el.dataset.cedit;render();return}
+  if(el.hasAttribute('data-ccancel')){S.edit=null;render();return}
+  if(el.dataset.cdel){if(!confirm('이 상담 기록을 지울까요?'))return;sb.rpc('sp_consult_delete',{p_id:+el.dataset.cdel}).then(function(){S.edit=null;return load()}).then(function(){toast('지웠습니다')});return}
+});
+document.addEventListener('submit',function(e){
+  if(e.target.id!=='cf')return;e.preventDefault();var f=e.target,p={id:f.dataset.id||''};
+  ['student_name','grade','school','phone','subject','stage','next_on','memo'].forEach(function(k){p[k]=f[k].value.trim()});
+  if(!p.student_name){toast('학생 이름을 적어 주세요');return}
+  f.querySelector('button.btn:not(.l)').disabled=true;
+  sb.rpc('sp_consult_save',{p:p}).then(function(r){if(r.error)throw r.error;S.edit=null;return load()}).then(function(){toast('저장했습니다')}).catch(function(){toast('저장하지 못했습니다. 다시 눌러 주세요');f.querySelector('button.btn:not(.l)').disabled=false});
+});
+document.addEventListener('input',function(e){if(e.target.id==='q'){S.q=e.target.value;var pos=e.target.selectionStart;render();var q=document.getElementById('q');q.focus();try{q.setSelectionRange(pos,pos)}catch(_){}}});
+sb.auth.getSession().then(function(s){
+  if(!s.data.session){try{sessionStorage.setItem('sp_next','room')}catch(_){}location.replace('member.html');return}
+  load();
+});
+})();
+</script>
+<script>
+/* 30분 동안 조작이 없으면 이 기기만 자동 로그아웃 (director.html과 같은 규칙) */
+(function(){var LIM=30*60*1000,last=Date.now();['click','keydown','touchstart','scroll'].forEach(function(e){document.addEventListener(e,function(){last=Date.now()},{passive:true})});
+setInterval(function(){if(Date.now()-last>LIM&&window.supabase){try{var c=window.supabase.createClient('https://gyuuimwalbxsocnamtqk.supabase.co','sb_publishable_Kj2bX4fe9CRSkhvGzBbaJw_y1ZqkjOz');c.auth.signOut({scope:'local'}).finally(function(){location.replace('/')})}catch(e){location.replace('/')}}},60000)})();
+</script>
+</body>
+</html>

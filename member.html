@@ -221,7 +221,7 @@ input[type=text]:focus,select:focus{outline:2px solid var(--gold-l);outline-offs
     <div class="rm hide" id="mroom"></div>
     <div class="vols" id="vols"></div>
     <div class="elock hide" id="elock"><p class="rg">재원생 서재</p><div class="lk"><b>재원생에게만 열립니다</b><p>수업 자료 · 교재 전권 · 과제와 피드백 · 재원생 공지가 있습니다. 소포스에듀에 등록하시면 원장님이 열어 드립니다.</p><a class="btn btn-w" href="https://juniorsolomon.com/consult.html" target="_blank" rel="noopener" data-ev="consult_enr">상담 예약</a></div></div>
-    <div class="adm" id="adm"><div><b>원장실</b><br><span style="font-size:14px">방문 · 가입 · 열람 · 상담 흐름과 관심 회원을 확인합니다.</span></div><a href="director.html">원장실 열기</a></div>
+    <div class="adm" id="adm"><div><b>원장실</b><br><span style="font-size:14px">방문 · 가입 · 열람 · 상담 흐름과 관심 회원을 확인합니다.</span></div><a href="room.html">원장실 열기</a></div>
     <div class="me"><span id="who"></span><div class="acts">
       <a class="btn btn-l" href="https://juniorsolomon.com/consult.html" target="_blank" rel="noopener" data-ev="consult">상담 예약</a>
       <button class="btn btn-l" type="button" id="b-out">로그아웃</button>
@@ -235,7 +235,7 @@ input[type=text]:focus,select:focus{outline:2px solid var(--gold-l);outline-offs
     <div class="card" style="max-width:560px;margin-top:26px">
       <label class="f" style="display:block;margin-bottom:14px">이름<i style="color:var(--rose)">*</i><input id="t-name" maxlength="20" style="display:block;width:100%;margin-top:6px;padding:12px;border:1px solid var(--line);font:inherit"></label>
       <label class="f" style="display:block;margin-bottom:14px">휴대폰<input id="t-phone" inputmode="tel" maxlength="20" placeholder="010-0000-0000" style="display:block;width:100%;margin-top:6px;padding:12px;border:1px solid var(--line);font:inherit"></label>
-      <label class="f" style="display:block;margin-bottom:18px">담당 과목 · 과정<input id="t-subj" maxlength="40" placeholder="예: 소포스 프라이빗 국어" style="display:block;width:100%;margin-top:6px;padding:12px;border:1px solid var(--line);font:inherit"></label>
+      <label class="f" style="display:block;margin-bottom:18px">담당 과목 · 과정<input id="t-subj" maxlength="40" placeholder="예: 국어 · 수학 · 내신 · 글쓰기 · 컨설팅" style="display:block;width:100%;margin-top:6px;padding:12px;border:1px solid var(--line);font:inherit"></label>
       <div class="err" id="t-err" role="alert"></div>
       <button class="btn btn-w" id="t-sub" type="button" style="width:100%">가입 요청하기</button>
       <p style="font-size:13px;color:var(--muted);margin:12px 0 0">적어 주신 정보는 강사 확인과 연락에만 쓰며, 원장님만 볼 수 있습니다.</p>
@@ -324,7 +324,7 @@ input[type=text]:focus,select:focus{outline:2px solid var(--gold-l);outline-offs
       return importK(r.data).then(function(k){tkey=k;return roomIndex('t',k)}).then(function(items){
         RITEMS=items;RKEY=tkey;RDIR='t';
         $('troom').innerHTML='<h2>원장님이 올린 자료</h2>'+(items.length?roomList(items,true):'<div class="empty2">아직 올라온 자료가 없습니다. 원장님이 올리시면 여기에 바로 보입니다.</div>');
-        $('t-who').textContent=(st&&st.name?st.name+' 선생님':'선생님')+(st&&st.subject?' · '+st.subject:'')+' · 강사방';
+        $('troom').insertAdjacentHTML('afterbegin','<p style="margin:0 0 14px"><a href="room.html" style="display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:999px;background:#5C1A28;color:#fff;font-weight:700;text-decoration:none">'+(st&&/컨설팅|상담|실장/.test(st.subject||'')?'컨설팅·학생 관리 열기':'내 반·학생 관리 열기')+' ›</a></p>');$('t-who').textContent=(st&&st.name?st.name+' 선생님':'선생님')+(st&&st.subject?' · '+st.subject:'')+' · 강사방';
         show('v-teacher');
       });
     }).catch(function(){alert('강사방을 여는 중 문제가 생겼습니다. 새로고침해 주십시오.')});
@@ -465,10 +465,10 @@ input[type=text]:focus,select:focus{outline:2px solid var(--gold-l);outline-offs
             if(AS==='join'){show('v-profile');$('f').addEventListener('submit',function(e){e.stopImmediatePropagation();e.preventDefault();var er=$('ferr');er.textContent='미리보기라 저장하지 않았습니다. 처음 오는 회원에게는 이 화면이 보입니다.';er.style.display='block'},true);return}
             prof={nickname:'(미리보기)',role:AS==='student'?'학생':'학부모'};return library();
           }
-          if(isAdm){var nx=null;try{nx=sessionStorage.getItem('sp_next');sessionStorage.removeItem('sp_next')}catch(_){}if(nx==='director'){location.replace('director.html');return}}
+          if(isAdm){var nx=null;try{nx=sessionStorage.getItem('sp_next');sessionStorage.removeItem('sp_next')}catch(_){}if(nx==='director'){location.replace('director.html');return}if(nx==='room'){location.replace('room.html');return}}
           if(!isAdm){
             return sb.rpc('sp_me_staff').then(function(sr){var st=sr.data;
-              if(st&&st.status==='approved')return teacherRoom(st);
+              if(st&&st.status==='approved'){var nx2=null;try{nx2=sessionStorage.getItem('sp_next');sessionStorage.removeItem('sp_next')}catch(_){}if(nx2==='room'){location.replace('room.html');return}return teacherRoom(st)}
               if(st&&st.status==='stopped')return waitView('stopped');
               if(st)return waitView('pending');
               if(tcode())return staffForm(false);
