@@ -97,15 +97,23 @@ section[id]{scroll-margin-top:84px}
 .btn-ivory{background:var(--ivory);color:var(--wine)}
 .btn-ghost{border:1px solid rgba(217,190,138,.55);color:#F7EEDD}
 .menu{display:none;position:relative}
-.menu summary{list-style:none;cursor:pointer;width:46px;height:46px;border-radius:12px;border:1px solid var(--line);display:flex;align-items:center;justify-content:center;background:#fff}
+.menu summary{list-style:none;cursor:pointer;min-width:52px;height:52px;padding:0 14px;gap:8px;border-radius:14px;border:0;display:flex;align-items:center;justify-content:center;background:#14253D;color:#F8F6F1;font-weight:700;font-size:15px;box-shadow:0 8px 20px rgba(20,37,61,.3)}
+.menu summary .ml{letter-spacing:.04em}
 .menu summary::-webkit-details-marker{display:none}
-.menu .panel{position:absolute;right:0;top:56px;width:270px;padding:10px;border-radius:18px;background:#fff;border:1px solid var(--line);box-shadow:0 22px 50px rgba(39,27,29,.16)}
-.menu .panel a{display:block;padding:12px 14px;border-radius:12px;text-decoration:none;color:var(--ink);font-size:16.5px}
+.menu .panel{position:absolute;right:0;top:62px;width:min(400px,calc(100vw - 24px));padding:10px;border-radius:18px;background:#F8F6F1;border:1px solid var(--line);box-shadow:0 22px 50px rgba(39,27,29,.16)}
+.menu .panel a{display:flex;align-items:baseline;gap:12px;padding:12px 14px;border-radius:12px;text-decoration:none;color:var(--ink);font-size:16.5px}
+.menu .panel a b{flex:0 0 auto;font-weight:500}
+.menu .panel a small{flex:0 1 auto;min-width:0;text-align:left;font-weight:400;font-size:13.5px;line-height:1.4;color:#515B6B}
+.menu .panel a[href="#chef"]{background:#14253D;color:#F8F6F1}
+.menu .panel a[href="#chef"]:hover{background:#1F3656}
+.menu .panel a[href="#chef"] small{color:rgba(248,246,241,.72)}
+.menu .panel a:not([href="#chef"]){color:#14253D}
+.menu .panel a small{flex:0 1 auto;min-width:0;text-align:left;font-weight:400;font-size:13.5px;line-height:1.4;color:#515B6B}
 .menu .panel a:hover{background:var(--ivory)}
 @media (max-width:1240px){.nav,.tel{display:none}.menu{display:block}.act{margin-left:auto}}
 @media (max-width:600px){.hd .wrap{height:66px;gap:10px;padding:0 16px}.brand img{height:32px}.brand .en{font-size:19px}.btn-kakao .t{display:none}.btn-kakao{padding:0 13px}.act .btn-wine{padding:0 16px;font-size:15px;min-height:44px}}
 
-@media (max-width:430px){.act{gap:6px}.brand{gap:8px}.brand .en{font-size:16px;letter-spacing:.08em}.brand .ko{font-size:11px;letter-spacing:.1em}.act .btn-wine{padding:0 13px;font-size:14.5px}.menu summary{width:42px;height:42px}.btn-kakao{min-height:42px;padding:0 11px}}
+@media (max-width:430px){.act{gap:6px}.brand{gap:8px}.brand .en{font-size:16px;letter-spacing:.08em}.brand .ko{font-size:11px;letter-spacing:.1em}.act .btn-wine{padding:0 13px;font-size:14.5px}.menu summary{min-width:46px;height:46px;padding:0 12px}.menu summary .ml{display:none}.btn-kakao{min-height:42px;padding:0 11px}}
 /* 첫 화면 */
 .hero{position:relative;overflow:hidden;background:radial-gradient(1200px 600px at 85% 10%,#FFF8EA 0,transparent 60%),linear-gradient(180deg,var(--paper),var(--ivory))}
 .hero .temple{position:absolute;right:-90px;bottom:-40px;width:min(760px,70vw);opacity:.55;pointer-events:none}
@@ -593,7 +601,7 @@ footer .bar{margin-top:56px;height:12px}
       <a href="#gowonjae">고원재</a>
       <a href="#private">소포스 프라이빗</a>
       <a href="#steady">내신</a>
-      <a href="#chef">입시 컨설팅</a>
+      <a href="#chef" style="background:#14253D;color:#F8F6F1;padding:6px 12px;border-radius:10px">입시 컨설팅</a>
       <a href="#team">선생님</a>
       <a href="brief.html">소포스 저널</a>
     </nav>
@@ -602,19 +610,19 @@ footer .bar{margin-top:56px;height:12px}
       <a class="btn btn-kakao" href="https://pf.kakao.com/_xadGxnxb/chat" target="_blank" rel="noopener" aria-label="카카오톡 상담" title="카카오톡으로 상담하기"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path fill="#191919" d="M12 3C6.5 3 2 6.6 2 11c0 2.8 1.9 5.3 4.7 6.7l-1 3.7c-.1.3.3.6.6.4l4.4-2.9c.4 0 .9.1 1.3.1 5.5 0 10-3.6 10-8S17.5 3 12 3z"/></svg><span class="t">카톡 상담</span></a>
       <a class="btn btn-wine" href="https://juniorsolomon.com/consult.html" target="_blank" rel="noopener" title="상담 예약 신청서 열기">상담 예약</a>
       <details class="menu">
-        <summary aria-label="전체 메뉴"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#271B1D" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></summary>
+        <summary aria-label="전체 메뉴"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#F8F6F1" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span class="ml">메뉴</span></summary>
         <div class="panel">
-          <a href="#philosophy">실천적 지혜</a>
-          <a href="#path">우리 아이의 한 길</a>
-          <a href="#gowonjae">고원재 · 고전 읽기</a>
-          <a href="#private">소포스 프라이빗</a>
-          <a href="#steady">소포스 스테디 · 내신</a>
-          <a href="#chef">입시 컨설팅</a>
-          <a href="#team">선생님</a>
-          <a href="#lecture">강연 · 출강 문의</a>
-          <a href="#table">소포스 테이블</a>
-          <a href="brief.html">소포스 저널</a>
-          <a href="tel:01032128123"><b>학원 대표번호 010-3212-8123</b></a>
+          <a href="#philosophy"><b>실천적 지혜</b><small>교육 철학</small></a>
+          <a href="#path"><b>우리 아이의 한 길</b><small>학년별 과정</small></a>
+          <a href="#gowonjae"><b>고원재 · 고전 읽기</b><small>고전 읽기 · 논술</small></a>
+          <a href="#private"><b>소포스 프라이빗</b><small>국어·수학 소수정예</small></a>
+          <a href="#steady"><b>소포스 스테디 · 내신</b><small>중학 내신</small></a>
+          <a href="#chef"><b>입시 컨설팅</b><small>1:1 진단 · 진학 설계</small></a>
+          <a href="#team"><b>선생님</b><small>담당 선생님</small></a>
+          <a href="#lecture"><b>강연 · 출강 문의</b><small>강연 · 교사 연수</small></a>
+          <a href="#table"><b>소포스 테이블</b><small>학부모 모임</small></a>
+          <a href="brief.html"><b>소포스 저널</b><small>입시·교육 뉴스</small></a>
+          <a href="tel:01032128123"><b><b>학원 대표번호 010-3212-8123</b></b><small>전화 · 문자 · 카톡</small></a>
         </div>
       </details>
     </div>
@@ -972,7 +980,7 @@ footer .bar{margin-top:56px;height:12px}
       <div class="rv">
         <ol class="flow">
           <li><div><b>사전 질문지</b><span>예약 후 상담 신청서와 질문지를 보내 드립니다. 상담 전에 아이를 먼저 이해합니다.</span></div></li>
-          <li><div><b>1:1 상담 60분</b><span>Lynn 입시연구소장이 학생부와 성적을 함께 보며 방향을 세웁니다. 구글 미트 화상 상담 또는 학원 밖 상담 공간에서 진행합니다.</span></div></li>
+          <li><div><b>1:1 상담 60분</b><span>Lynn 실장이 학생부와 성적을 함께 보며 방향을 세웁니다. 구글 미트 화상 상담 또는 학원 밖 상담 공간에서 진행합니다.</span></div></li>
           <li><div><b>소포스 설계도</b><span>상담 후 3일 안에 목표 라인, 탐구 방향, 이번 학기 할 일을 한 장에 담아 드립니다.</span></div></li>
           <li><div><b>3개월 뒤 진행 점검</b><span>세운 계획이 실제로 굴러가는지 다시 확인합니다.</span></div></li>
         </ol>
@@ -982,11 +990,11 @@ footer .bar{margin-top:56px;height:12px}
         </div>
       </div>
     </div>
-    <div class="lab rv" aria-label="Lynn 입시연구소장 소개">
+    <div class="lab rv" aria-label="Lynn 실장 소개">
       <div class="who">
         <p class="t">HEAD CONSULTANT</p>
-        <h3>Lynn <small class="ttl">소장</small></h3>
-        <p class="ttl2">소포스 입시연구소장</p>
+        <h3>Lynn <small class="ttl">실장</small></h3>
+        <p class="ttl2">소포스 컨설팅 실장</p>
         <p>소포스에듀 코칭 서비스<br>고입 · 대입 1:1 상담</p>
       </div>
       <div>
@@ -1061,7 +1069,7 @@ footer .bar{margin-top:56px;height:12px}
       </article>
       <article class="tm rv">
         <div class="ph ph-mono" aria-hidden="true"><span>L</span></div>
-        <p class="role">셰프의 테이블 · 입시연구소장</p>
+        <p class="role">셰프의 테이블 · 컨설팅 실장</p>
         <h3>Lynn</h3>
         <p>대치동 입시 컨설팅 총괄실장<br>연 200건 이상 1:1 대입 상담</p>
       </article>
