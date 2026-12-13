@@ -57,18 +57,18 @@ button{font:inherit;color:inherit;cursor:pointer}
 .tab.call:hover{background:#1F3656}
 .burger{display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:0 18px;border:0;border-radius:14px;background:var(--navy);color:var(--ivory);font-weight:700;font-size:15.5px;box-shadow:0 6px 16px rgba(20,37,61,.28)}
 .burger:hover{background:#1F3656}
-.hero{flex:1;display:flex;align-items:center;padding:20px 0 20px}
+.hero{flex:1;display:flex;align-items:center;padding:12px 0 12px}
 .slogan{margin:0;font-size:clamp(30px,4.4vw,60px);font-weight:700;line-height:1.22;letter-spacing:-.035em;color:var(--navy);opacity:0;transform:translateY(16px);animation:rise .9s cubic-bezier(.2,.7,.2,1) .15s forwards}
 .sub{margin:18px 0 0;padding:0;list-style:none;display:flex;flex-direction:column;gap:6px;font-size:clamp(17px,1.7vw,22px);line-height:1.6;color:var(--mute);opacity:0;transform:translateY(16px);animation:rise .9s cubic-bezier(.2,.7,.2,1) .8s forwards}
 .sub li:first-child{color:var(--navy);font-weight:500}
 .tag{margin:0 0 28px;font-size:14.5px;letter-spacing:.14em;color:var(--mute)}
-.cta{margin-top:26px;display:flex;flex-wrap:wrap;gap:12px;opacity:0;animation:rise .8s ease 1.4s forwards}
+.cta{margin-top:20px;display:flex;flex-wrap:wrap;gap:12px;opacity:0;animation:rise .8s ease 1.4s forwards}
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:0 30px;border:1px solid var(--navy);font:500 16px/1 var(--sans);text-decoration:none}
 .btn-solid{background:var(--navy);color:var(--ivory);font-weight:700}
 .btn-ghost{background:transparent;color:var(--navy)}
 @keyframes rise{to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){.slogan,.sub,.cta{animation:none;opacity:1;transform:none}}
-.method{margin:30px 0 0;opacity:0;animation:rise .9s ease 1.1s forwards}
+.method{margin:22px 0 0;opacity:0;animation:rise .9s ease 1.1s forwards}
 .method .q{margin:0 0 12px;font-size:clamp(15px,1.5vw,19px);font-weight:700;letter-spacing:-.01em}
 .steps{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));border-top:2px solid var(--navy)}
 .steps li{padding:14px 16px 4px 0}
@@ -80,8 +80,17 @@ button{font:inherit;color:inherit;cursor:pointer}
 .method .more button{border:0;background:none;padding:0;text-decoration:underline;font-weight:700}
 @media (max-width:900px){.steps li{padding:10px 6px 2px 0}.steps li+li{padding-left:8px}.steps .en{font-size:8.5px;letter-spacing:0;white-space:nowrap}.steps b{font-size:15px;margin:2px 0 0;letter-spacing:-.04em}.steps .r{display:none}.method{margin-top:16px}}
 @media (prefers-reduced-motion:reduce){.method{animation:none;opacity:1}}
-.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:0 0 22px}
-.tile{display:flex;flex-direction:column;align-items:flex-start;gap:4px;padding:18px 20px;border:1px solid var(--line);border-radius:14px;background:#fff;text-align:left;color:var(--navy)}
+.quote{margin:0 0 14px;font-size:14.5px;line-height:1.6;color:var(--navy);border-left:3px solid var(--navy);padding:2px 0 2px 14px}
+.quote span{color:var(--mute);white-space:nowrap}
+.pr{margin:30px 0 0;padding:0;list-style:none;border-top:2px solid var(--navy)}
+.pr li{display:grid;grid-template-columns:56px 190px 1fr;gap:6px 18px;align-items:baseline;padding:18px 0;border-bottom:1px solid var(--line)}
+.pr .n{font-family:var(--latin);font-weight:600;font-size:26px;line-height:1}
+.pr b{font-size:19px;letter-spacing:-.02em}
+.pr span.t{font-size:16.5px;color:#2c3a52}
+.pill{margin:26px 0 0;padding:20px 24px;background:var(--navy);color:var(--ivory);font-size:clamp(16px,1.8vw,20px);font-weight:700;line-height:1.8}
+@media (max-width:700px){.pr li{grid-template-columns:40px 1fr}.pr span.t{grid-column:2}.quote{font-size:13px;margin-bottom:10px}}
+.tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:0 0 14px}
+.tile{display:flex;flex-direction:column;align-items:flex-start;gap:4px;padding:14px 20px;border:1px solid var(--line);border-radius:14px;background:#fff;text-align:left;color:var(--navy)}
 .tile:hover{border-color:var(--navy)}
 .tile b{font-size:17px}
 .tile span{font-size:13.5px;color:var(--mute)}
@@ -173,7 +182,7 @@ button{font:inherit;color:inherit;cursor:pointer}
           <li><span class="en">04 REFINE</span><b>정교화하다</b><span class="r">전략의 완성도를 높인다.</span></li>
           <li><span class="en">05 SUPPORT</span><b>지지하다</b><span class="r">학생이 최선의 선택을 내리도록 돕는다.</span></li>
         </ol>
-        <p class="more"><button type="button" data-sheet="process">단계별로 무엇을 제공하나요 →</button></p>
+        <p class="more"><button type="button" data-sheet="process">단계별로 무엇을 제공하나요 →</button> · <button type="button" data-sheet="principles">우리가 지키는 다섯 가지 원칙 →</button></p>
       </div>
       <div class="cta">
         <a class="btn btn-solid" href="tel:01033000713">전화 상담 010-3300-0713</a>
@@ -184,10 +193,12 @@ button{font:inherit;color:inherit;cursor:pointer}
 
   <div class="wrap">
     <div class="tiles">
-      <button class="tile" type="button" data-sheet="process"><b>상담 과정</b><span>읽다 · 발견하다 · 설계하다 · 정교화하다 · 지지하다</span></button>
+      <button class="tile" type="button" data-sheet="process"><b>상담 과정</b><span>5단계 · 진행 순서</span></button>
       <button class="tile" type="button" data-sheet="services"><b>컨설팅 안내</b><span>고입 · 대입 · 수시 배치</span></button>
+      <button class="tile" type="button" data-sheet="principles"><b>우리가 지키는 원칙</b><span>실명제 · 5가지 약속</span></button>
       <button class="tile" type="button" data-sheet="lab"><b>실장 소개</b><span>Lynn 실장 경력</span></button>
     </div>
+    <p class="quote">“달이 빛난다고 말하지 말고, 깨진 유리 조각에 반짝이는 빛을 보여 주어라.” <span>— 안톤 체호프의 말로 널리 알려진 문장</span></p>
     <div class="foot">
       <span>서울 용산구 이촌로 200, 4층 403호 (이촌동, LG프라자)</span>
       <span><button type="button" data-sheet="info">이용 안내</button> · <a href="/">소포스에듀 홈</a></span>
@@ -203,6 +214,7 @@ button{font:inherit;color:inherit;cursor:pointer}
     <a class="it" href="https://pf.kakao.com/_mjTnxj/chat" target="_blank" rel="noopener"><b>카카오톡 상담</b></a>
     <hr>
     <button class="it" type="button" data-sheet="process"><b>진학 컨설팅 5단계</b><small>읽다 → 지지하다</small></button>
+    <button class="it" type="button" data-sheet="principles"><b>우리가 지키는 원칙</b><small>실명제 · 5가지 약속</small></button>
     <button class="it" type="button" data-sheet="services"><b>컨설팅 안내</b><small>고입 · 대입 · 수시 배치</small></button>
     <button class="it" type="button" data-sheet="lab"><b>실장 소개</b><small>Lynn 실장 경력</small></button>
     <button class="it" type="button" data-sheet="info"><b>이용 안내</b><small>오시는 길 · 등록 안내</small></button>
@@ -235,6 +247,23 @@ button{font:inherit;color:inherit;cursor:pointer}
       <li><span class="n">03</span><b>소포스 설계도</b><span>상담 후 3일 안에 목표 라인, 탐구 방향, 이번 학기 할 일을 한 장에 담아 드립니다.</span></li>
       <li><span class="n">04</span><b>3개월 뒤 진행 점검</b><span>세운 계획이 실제로 굴러가는지 다시 확인합니다.</span></li>
     </ol>
+  </div></div>
+</section>
+
+<section class="sheet" id="sheet-principles" role="dialog" aria-modal="true" aria-label="우리가 지키는 원칙" hidden>
+  <div class="bar"><div class="wrap"><b>우리가 지키는 원칙</b><button class="x" type="button" data-close="1">닫기 ✕</button></div></div>
+  <div class="body"><div class="wrap">
+    <p class="kicker">Principles</p>
+    <h2>우리가 지키는 다섯 가지 원칙</h2>
+    <p class="lead">전문성을 주장하지 않고, 일하는 방식으로 증명합니다.</p>
+    <ol class="pr">
+      <li><span class="n">01</span><b>실명제</b><span class="t">모든 컨설팅에는 실명으로 명시된 책임자가 있습니다.</span></li>
+      <li><span class="n">02</span><b>판단의 근거</b><span class="t">모든 전략에는 객관적인 판단 근거가 있습니다.</span></li>
+      <li><span class="n">03</span><b>구체적인 결과물</b><span class="t">모든 서비스에는 구체적인 결과물이 있습니다.</span></li>
+      <li><span class="n">04</span><b>투명한 계약</b><span class="t">모든 계약에는 명확한 범위와 종료 기준이 있습니다.</span></li>
+      <li><span class="n">05</span><b>학생의 선택</b><span class="t">모든 최종 선택의 주체는 학생입니다.</span></li>
+    </ol>
+    <p class="pill">학생의 절박함을 수익의 기회로 삼지 않는다.<br>전문성은 학생을 지키는 데 사용한다.</p>
   </div></div>
 </section>
 
