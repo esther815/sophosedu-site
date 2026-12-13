@@ -67,6 +67,11 @@ section[id]{scroll-margin-top:84px}
 @media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
 
 /* 겨울 띠 */
+.cbn{display:block;background:#14253D;color:#F8F6F1;text-decoration:none}
+.cbn .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:4px 22px;padding-top:15px;padding-bottom:15px;text-align:center;font-size:clamp(15px,2.6vw,18px);line-height:1.5}
+.cbn b{font-family:var(--latin);letter-spacing:.22em;font-weight:600;font-size:.92em}
+.cbn .cta{border-bottom:1px solid rgba(248,246,241,.7);font-weight:700}
+.cbn:hover{background:#1F3656}
 .winter{position:relative;background:var(--wine);color:#F4E9D8;font-size:clamp(22px,5.6vw,40px);line-height:1.4}
 .winter .go{position:absolute;inset:0;z-index:1}
 .winter .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px 30px;padding-top:44px;padding-bottom:48px;text-align:center}
@@ -581,6 +586,10 @@ footer .bar{margin-top:56px;height:12px}
 </style>
 </head>
 <body>
+
+<a class="cbn" href="https://sophosedu.co.kr/consulting/" aria-label="소포스 입시 컨설팅 보기">
+  <div class="wrap"><b>SOPHOS 입시 컨설팅</b><span>가능성을 읽고, 합격을 설계합니다.</span><span class="cta">컨설팅 보기 ›</span></div>
+</a>
 
 <div class="winter" id="winter" hidden>
   <div class="wrap">
