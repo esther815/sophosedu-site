@@ -72,6 +72,7 @@ section[id]{scroll-margin-top:84px}
 .cbn b{font-family:var(--latin);letter-spacing:.22em;font-weight:600;font-size:.92em}
 .cbn .cta{border-bottom:1px solid rgba(248,246,241,.7);font-weight:700}
 .cbn:hover{background:#1F3656}
+.cbn[hidden]{display:none}
 .winter{position:relative;background:var(--wine);color:#F4E9D8;font-size:clamp(22px,5.6vw,40px);line-height:1.4}
 .winter .go{position:absolute;inset:0;z-index:1}
 .winter .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px 30px;padding-top:44px;padding-bottom:48px;text-align:center}
@@ -1197,7 +1198,10 @@ footer .bar{margin-top:56px;height:12px}
   if(today<=deadline){
     var d=Math.round((Date.parse(deadline)-Date.parse(today))/864e5);
     document.getElementById('dday').textContent=d===0?'D-DAY':'D-'+d;
-    document.getElementById('winter').hidden=false;
+    // 2026-12-18 원장님 지시: 상단 띠는 날마다 교대(겨울 모집 띠 ↔ 입시 컨설팅 띠). 마감일이 지나면 컨설팅 띠만 남는다.
+    var showWinter=Math.floor(now.getTime()/864e5)%2===0;
+    document.getElementById('winter').hidden=!showWinter;
+    var cb=document.querySelector('.cbn'); if(cb) cb.hidden=showWinter;
   }
 
   // 학년별 한 길
