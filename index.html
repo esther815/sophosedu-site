@@ -1094,7 +1094,7 @@ footer .bar{margin-top:56px;height:12px}
       <div><p class="kicker">Sophos Journal · 소포스 저널</p><h2 class="h2">제목만 읽어도<br>입시가 보입니다.</h2></div>
       <a class="btn btn-wine" href="brief.html">소포스 저널 전체 보기 →</a>
     </div>
-    <div class="bt-list rv"><!--BRIEF:START--><a class="bt-item" href="brief.html#2612-09-germany-afd-premier"><span class="bt-cat">시사</span><span class="bt-t">독일 작센안할트주, 독일대안당 지크문트를 <span style="white-space:nowrap">주총리로 선출</span></span><span class="bt-d">12월 8일 주의회 2차 투표에서 독일대안당(AfD)의 울리히 지크문트가 44표로 당선됐다. 2013년 창당한 이 정당이 주정부를 이끄는 <span style="white-space:nowrap">것은 처음이다.</span></span><time>2026. 12. 9.(수)</time></a><a class="bt-item" href="brief.html#2611-30-spain-election"><span class="bt-cat">시사</span><span class="bt-t">스페인 총선, 국민당 1당·복스 3위…연정이 <span style="white-space:nowrap">정부를 가른다</span></span><span class="bt-d">11월 29일 스페인 총선에서 국민당이 132석으로 제1당이 됐지만 과반(176석)에는 못 미쳤다. 52석을 얻은 복스와의 연정 여부가 정부 <span style="white-space:nowrap">구성을 좌우한다.</span></span><time>2026. 11. 30.(월)</time></a><a class="bt-item" href="brief.html#2611-25-seoul-essay"><span class="bt-cat">서·논술형</span><span class="bt-t">서울 내신 서·논술형 비중, 2029년 50% <span style="white-space:nowrap">이상 목표</span></span><span class="bt-d">정근식 서울시교육감이 11월 24일 내신 서·논술형 비중을 해마다 높이겠다고 밝혔다. 다만 목표를 기계적으로 적용하지 않고 현장 상황을 보며 <span style="white-space:nowrap">보완하겠다고 했다.</span></span><time>2026. 11. 25.(수)</time></a><!--BRIEF:END--></div>
+    <div class="bt-list rv"><!--BRIEF:START--><a class="bt-item" href="brief.html#2612-17-euro-banknote-river-bird"><span class="bt-cat">시사</span><span class="bt-t">새 유로 지폐는 인물 대신 &#x27;강과 <span style="white-space:nowrap">새&#x27;로 결정</span></span><span class="bt-d">유럽중앙은행(ECB)이 12월 14일 새 유로 지폐 시안을 공개했다. 문화 인물 시안은 &#x27;다수 국가 소외&#x27; <span style="white-space:nowrap">비판으로 빠졌다.</span></span><time>2026. 12. 17.(목)</time></a><a class="bt-item" href="brief.html#2612-16-china-detained-korean-8yr"><span class="bt-cat">시사</span><span class="bt-t">중국 구금 한국인, 1심서 징역 <span style="white-space:nowrap">8년…반간첩법 적용</span></span><span class="bt-d">한국 반도체 기술 유출 정황을 국가정보원에 알린 혐의를 받아 온 한국인 A씨가 중국 법원에서 징역 8년을 선고받은 <span style="white-space:nowrap">것으로 전해졌다.</span></span><time>2026. 12. 16.(수)</time></a><a class="bt-item" href="brief.html#2612-09-germany-afd-premier"><span class="bt-cat">시사</span><span class="bt-t">독일 작센안할트주, 독일대안당 지크문트를 <span style="white-space:nowrap">주총리로 선출</span></span><span class="bt-d">12월 8일 주의회 2차 투표에서 독일대안당(AfD)의 울리히 지크문트가 44표로 당선됐다. 2013년 창당한 이 정당이 주정부를 이끄는 <span style="white-space:nowrap">것은 처음이다.</span></span><time>2026. 12. 9.(수)</time></a><!--BRIEF:END--></div>
   </div>
 </section>
 
@@ -1249,7 +1249,10 @@ footer .bar{margin-top:56px;height:12px}
   ];
   var today=new Date(Date.now()+9*3600e3).toISOString().slice(0,10);
   function hid(id){try{return localStorage.getItem('sp_ep_'+id)===today}catch(e){return false}}
-  var list=EV.filter(function(e){return today<=e.until&&!e.soldout&&!hid(e.id)});
+  // 2026-12-18 원장님 지시: 공지가 너무 오래 떠 있지 않게 날마다 바꾼다. 유효한 소식이 여럿이면 하루에 한 장씩 돌아가며 보여 준다(한국 날짜 기준).
+  // 새 소식은 위 EV 목록에 추가하면 자동으로 순서에 들어가고, until 이 지나면 자동으로 빠진다.
+  var act=EV.filter(function(e){return today<=e.until&&!e.soldout});
+  var list=act.length?[act[Math.floor((Date.now()+9*3600e3)/864e5)%act.length]].filter(function(e){return !hid(e.id)}):[];
   if(!list.length)return;
   // 소개 영상을 먼저 보여 준 뒤(7초 뒤) 소식 창을 한 번에 하나씩 띄운다
   function show(i){
