@@ -67,12 +67,22 @@ section[id]{scroll-margin-top:84px}
 @media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
 
 /* 컨설팅 띠 */
-.cbn{display:block;background:#14253D;color:#F8F6F1;text-decoration:none}
-.cbn .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:4px 22px;padding-top:15px;padding-bottom:15px;text-align:center;font-size:clamp(15px,2.6vw,18px);line-height:1.5}
-.cbn b{font-family:var(--latin);letter-spacing:.22em;font-weight:600;font-size:.92em}
-.cbn .cta{border-bottom:1px solid rgba(248,246,241,.7);font-weight:700}
-.cbn:hover{background:#1F3656}
+.cbn{position:relative;overflow:hidden;display:flex;flex-direction:column;min-height:390px;background:#0B1730;color:#F3EFE6;text-decoration:none}
 .cbn[hidden]{display:none}
+.cbn .scene{position:absolute;inset:0;width:100%;height:100%;display:block}
+.cbn .txt{position:relative;z-index:2;text-align:center;padding:30px 20px 0}
+.cbn .kk{margin:0;font-family:var(--latin);font-size:clamp(12px,2.2vw,15px);letter-spacing:.42em;font-weight:600;color:#C9B27A}
+.cbn h2{margin:12px 0 0;font-family:var(--serif);font-weight:700;font-size:clamp(28px,6vw,50px);line-height:1.28;letter-spacing:-.01em;color:#F6E7C1;text-shadow:0 2px 16px rgba(0,0,0,.5),0 0 26px rgba(233,203,130,.28)}
+.cbn .t{margin:12px auto 0;max-width:31em;font-size:clamp(14.5px,2.7vw,17.5px);line-height:1.65;color:#E6E2D8;text-shadow:0 1px 8px rgba(0,0,0,.6)}
+.cbn .cta{display:inline-flex;align-items:center;margin-top:16px;min-height:48px;padding:0 28px;border-radius:999px;background:linear-gradient(180deg,#F3DFA6,#D6B46A);color:#0F1E38;font-weight:800;font-size:16.5px;box-shadow:0 6px 18px rgba(0,0,0,.4),inset 0 1px 0 rgba(255,255,255,.6)}
+.cbn:hover .cta{background:linear-gradient(180deg,#FBEBC0,#E2C27E)}
+.cbn .tw{animation:ctw 3.6s ease-in-out infinite}.cbn .tw2{animation-delay:1.2s}.cbn .tw3{animation-delay:2.4s}
+@keyframes ctw{0%,100%{opacity:.35}50%{opacity:1}}
+.cbn .cl{stroke-dasharray:900;stroke-dashoffset:900;animation:cdraw 3.2s ease-out .4s forwards}
+@keyframes cdraw{to{stroke-dashoffset:0}}
+.cbn .bigd{display:none}
+@media (prefers-reduced-motion:reduce){.cbn .tw{animation:none}.cbn .cl{animation:none;stroke-dashoffset:0}}
+@media (min-width:700px){.cbn{min-height:460px}.cbn .txt{padding-top:40px}.cbn .bigm{display:none}.cbn .bigd{display:inline}}
 /* 크리스마스 띠 (12/25까지) — 눈 덮인 마을 그림 */
 .xmb{position:relative;overflow:hidden;min-height:390px;background:#170B1F;color:#F8F1E6;display:flex;flex-direction:column}
 .xmb[hidden]{display:none}
@@ -600,7 +610,46 @@ footer .bar{margin-top:56px;height:12px}
 <body>
 
 <a class="cbn" href="https://sophosedu.co.kr/consulting/" aria-label="소포스 입시 컨설팅 보기">
-  <div class="wrap"><b>SOPHOS 입시 컨설팅</b><span>가능성을 읽고, 합격을 설계합니다.</span><span class="cta">컨설팅 보기 ›</span></div>
+  <svg class="scene" viewBox="0 0 1200 380" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+<defs>
+<linearGradient id="csky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#060E22"/><stop offset=".6" stop-color="#102446"/><stop offset="1" stop-color="#1E3A64"/></linearGradient>
+<radialGradient id="cglow"><stop offset="0" stop-color="#FFF3CC" stop-opacity=".85"/><stop offset=".45" stop-color="#E9CB82" stop-opacity=".22"/><stop offset="1" stop-color="#E9CB82" stop-opacity="0"/></radialGradient>
+<radialGradient id="csun"><stop offset="0" stop-color="#F7DFA0" stop-opacity=".55"/><stop offset=".5" stop-color="#E2B866" stop-opacity=".16"/><stop offset="1" stop-color="#E2B866" stop-opacity="0"/></radialGradient>
+</defs>
+<rect width="1200" height="380" fill="url(#csky)"/>
+<g stroke="#C9B27A" stroke-width=".6" opacity=".09"><line x1="0" y1="0" x2="0" y2="380"/><line x1="60" y1="0" x2="60" y2="380"/><line x1="120" y1="0" x2="120" y2="380"/><line x1="180" y1="0" x2="180" y2="380"/><line x1="240" y1="0" x2="240" y2="380"/><line x1="300" y1="0" x2="300" y2="380"/><line x1="360" y1="0" x2="360" y2="380"/><line x1="420" y1="0" x2="420" y2="380"/><line x1="480" y1="0" x2="480" y2="380"/><line x1="540" y1="0" x2="540" y2="380"/><line x1="600" y1="0" x2="600" y2="380"/><line x1="660" y1="0" x2="660" y2="380"/><line x1="720" y1="0" x2="720" y2="380"/><line x1="780" y1="0" x2="780" y2="380"/><line x1="840" y1="0" x2="840" y2="380"/><line x1="900" y1="0" x2="900" y2="380"/><line x1="960" y1="0" x2="960" y2="380"/><line x1="1020" y1="0" x2="1020" y2="380"/><line x1="1080" y1="0" x2="1080" y2="380"/><line x1="1140" y1="0" x2="1140" y2="380"/><line x1="1200" y1="0" x2="1200" y2="380"/><line x1="0" y1="0" x2="1200" y2="0"/><line x1="0" y1="60" x2="1200" y2="60"/><line x1="0" y1="120" x2="1200" y2="120"/><line x1="0" y1="180" x2="1200" y2="180"/><line x1="0" y1="240" x2="1200" y2="240"/><line x1="0" y1="300" x2="1200" y2="300"/><line x1="0" y1="360" x2="1200" y2="360"/></g>
+<g fill="none" stroke="#C9B27A" stroke-width="1" opacity=".22"><circle cx="160" cy="300" r="150"/><circle cx="160" cy="300" r="104" stroke-dasharray="3 6"/><path d="M160 130 L160 470 M-10 300 L330 300"/></g>
+<circle cx="60" cy="50" r="1.4" fill="#FFF7E0" opacity="0.8"/><circle cx="140" cy="130" r="1.1" fill="#FFF7E0" opacity="0.6"/><circle cx="250" cy="40" r="1.6" fill="#FFF7E0" opacity="0.9"/><circle cx="330" cy="170" r="1.1" fill="#FFF7E0" opacity="0.5"/><circle cx="430" cy="24" r="1.3" fill="#FFF7E0" opacity="0.8"/><circle cx="520" cy="150" r="1.1" fill="#FFF7E0" opacity="0.6"/><circle cx="610" cy="30" r="1.5" fill="#FFF7E0" opacity="0.8"/><circle cx="690" cy="180" r="1.1" fill="#FFF7E0" opacity="0.5"/><circle cx="860" cy="40" r="1.5" fill="#FFF7E0" opacity="0.9"/><circle cx="940" cy="150" r="1.2" fill="#FFF7E0" opacity="0.6"/><circle cx="1060" cy="60" r="1.7" fill="#FFF7E0" opacity="0.9"/><circle cx="1150" cy="140" r="1.2" fill="#FFF7E0" opacity="0.7"/><circle cx="1185" cy="30" r="1.3" fill="#FFF7E0" opacity="0.8"/><circle cx="20" cy="190" r="1.1" fill="#FFF7E0" opacity="0.5"/>
+<path class="cl" d="M120 250 L190 214 L260 236 L330 196" stroke="#E9D49A" stroke-width="1.2" fill="none" opacity=".55"/><circle class="tw tw2" cx="120" cy="250" r="2.6" fill="#E9D49A"/><circle class="tw tw2" cx="190" cy="214" r="2.6" fill="#E9D49A"/><circle class="tw tw2" cx="260" cy="236" r="2.6" fill="#E9D49A"/><circle class="tw tw2" cx="330" cy="196" r="2.6" fill="#E9D49A"/>
+<path class="cl" d="M880 230 L950 196 L1020 214 L1090 170 L1150 186" stroke="#E9D49A" stroke-width="1.2" fill="none" opacity=".55"/><circle class="tw tw3" cx="880" cy="230" r="2.6" fill="#E9D49A"/><circle class="tw tw3" cx="950" cy="196" r="2.6" fill="#E9D49A"/><circle class="tw tw3" cx="1020" cy="214" r="2.6" fill="#E9D49A"/><circle class="tw tw3" cx="1090" cy="170" r="2.6" fill="#E9D49A"/><circle class="tw tw3" cx="1150" cy="186" r="2.6" fill="#E9D49A"/>
+<path d="M0 318 Q200 286 420 304 T820 294 T1200 300 L1200 380 L0 380 Z" fill="#14284A"/>
+<g class="bigm"><g fill="#2A3E63"><rect x="480" y="338" width="260" height="6" opacity="0.55"/><rect x="504" y="333" width="236" height="6" opacity="0.6000000000000001"/><rect x="528" y="328" width="212" height="6" opacity="0.65"/><rect x="552" y="323" width="188" height="6" opacity="0.7000000000000001"/><rect x="576" y="318" width="164" height="6" opacity="0.75"/><rect x="600" y="313" width="140" height="6" opacity="0.8"/><rect x="624" y="308" width="116" height="6" opacity="0.8500000000000001"/></g><g transform="translate(704 318) scale(.78)">
+<circle cx="0" cy="-40" r="120" fill="url(#csun)"/>
+<path d="M-62 -58 L0 -88 L62 -58 Z" fill="#E7CF91"/>
+<rect x="-66" y="-58" width="132" height="8" fill="#D9BE7E"/>
+<g fill="#EEDCAA"><rect x="-56" y="-48" width="11" height="44"/><rect x="-30" y="-48" width="11" height="44"/><rect x="-5.5" y="-48" width="11" height="44"/><rect x="19" y="-48" width="11" height="44"/><rect x="45" y="-48" width="11" height="44"/></g>
+<rect x="-70" y="-4" width="140" height="6" fill="#D9BE7E"/><rect x="-78" y="2" width="156" height="6" fill="#C9AC6A"/>
+</g>
+<path class="cl" d="M350 342 L420 318 L480 326 L540 296 L600 304 L655 262" stroke="#F3DC9B" stroke-width="1.8" fill="none"/><circle class="tw" cx="350" cy="342" r="3.2" fill="#F6E2A8"/><circle class="tw tw2" cx="420" cy="318" r="3.2" fill="#F6E2A8"/><circle class="tw tw3" cx="480" cy="326" r="3.2" fill="#F6E2A8"/><circle class="tw" cx="540" cy="296" r="3.2" fill="#F6E2A8"/><circle class="tw tw2" cx="600" cy="304" r="3.2" fill="#F6E2A8"/><circle class="tw tw3" cx="655" cy="262" r="4" fill="#F6E2A8"/>
+</g><g class="bigd"><g fill="#2A3E63"><rect x="560" y="338" width="260" height="6" opacity="0.55"/><rect x="584" y="333" width="236" height="6" opacity="0.6000000000000001"/><rect x="608" y="328" width="212" height="6" opacity="0.65"/><rect x="632" y="323" width="188" height="6" opacity="0.7000000000000001"/><rect x="656" y="318" width="164" height="6" opacity="0.75"/><rect x="680" y="313" width="140" height="6" opacity="0.8"/><rect x="704" y="308" width="116" height="6" opacity="0.8500000000000001"/></g><g transform="translate(800 312)">
+<circle cx="0" cy="-40" r="120" fill="url(#csun)"/>
+<path d="M-62 -58 L0 -88 L62 -58 Z" fill="#E7CF91"/>
+<rect x="-66" y="-58" width="132" height="8" fill="#D9BE7E"/>
+<g fill="#EEDCAA"><rect x="-56" y="-48" width="11" height="44"/><rect x="-30" y="-48" width="11" height="44"/><rect x="-5.5" y="-48" width="11" height="44"/><rect x="19" y="-48" width="11" height="44"/><rect x="45" y="-48" width="11" height="44"/></g>
+<rect x="-70" y="-4" width="140" height="6" fill="#D9BE7E"/><rect x="-78" y="2" width="156" height="6" fill="#C9AC6A"/>
+</g>
+<path class="cl" d="M430 342 L500 318 L560 326 L620 296 L680 304 L735 262" stroke="#F3DC9B" stroke-width="1.8" fill="none"/><circle class="tw" cx="430" cy="342" r="3.2" fill="#F6E2A8"/><circle class="tw tw2" cx="500" cy="318" r="3.2" fill="#F6E2A8"/><circle class="tw tw3" cx="560" cy="326" r="3.2" fill="#F6E2A8"/><circle class="tw" cx="620" cy="296" r="3.2" fill="#F6E2A8"/><circle class="tw tw2" cx="680" cy="304" r="3.2" fill="#F6E2A8"/><circle class="tw tw3" cx="735" cy="262" r="4" fill="#F6E2A8"/>
+</g>
+<g class="bigm" transform="translate(760 60)"><circle r="41.6" fill="url(#cglow)"/><path d="M0 -28.6 L5.8500000000000005 -5.8500000000000005 L28.6 0 L5.8500000000000005 5.8500000000000005 L0 28.6 L-5.8500000000000005 5.8500000000000005 L-28.6 0 L-5.8500000000000005 -5.8500000000000005 Z" fill="#F6E2A8"/></g><g class="bigd" transform="translate(1010 82)"><circle r="51.2" fill="url(#cglow)"/><path d="M0 -35.2 L7.2 -7.2 L35.2 0 L7.2 7.2 L0 35.2 L-7.2 7.2 L-35.2 0 L-7.2 -7.2 Z" fill="#F6E2A8"/></g>
+<path d="M0 346 Q260 326 560 344 T1200 340 L1200 380 L0 380 Z" fill="#0E1D38"/>
+<path d="M0 362 Q300 350 640 362 T1200 358" stroke="#C9B27A" stroke-width="1" fill="none" opacity=".35"/>
+</svg>
+  <span class="txt">
+    <span class="kk" style="display:block">SOPHOS · 입시 컨설팅</span>
+    <span class="h2w" style="display:block"><span class="hh" role="heading" aria-level="2" style="display:block;margin:12px 0 0;font-family:var(--serif);font-weight:700;font-size:clamp(28px,6vw,50px);line-height:1.28;letter-spacing:-.01em;color:#F6E7C1;text-shadow:0 2px 16px rgba(0,0,0,.5),0 0 26px rgba(233,203,130,.28)">가능성을 읽고,<br>합격을 설계합니다.</span></span>
+    <span class="t" style="display:block">학생을 정확히 읽고, 그 학생만의 경쟁력을 찾아 <span class="nowrap">구체적인 진학 전략으로 옮깁니다.</span></span>
+    <span class="cta">컨설팅 보기 ›</span>
+  </span>
 </a>
 
 
