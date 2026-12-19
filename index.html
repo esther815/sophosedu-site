@@ -66,19 +66,6 @@ section[id]{scroll-margin-top:84px}
 .rv.in{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
 
-/* 겨울 띠 */
-.cbn{display:block;background:#14253D;color:#F8F6F1;text-decoration:none}
-.cbn .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:4px 22px;padding-top:15px;padding-bottom:15px;text-align:center;font-size:clamp(15px,2.6vw,18px);line-height:1.5}
-.cbn b{font-family:var(--latin);letter-spacing:.22em;font-weight:600;font-size:.92em}
-.cbn .cta{border-bottom:1px solid rgba(248,246,241,.7);font-weight:700}
-.cbn:hover{background:#1F3656}
-.cbn[hidden]{display:none}
-.winter{position:relative;background:var(--wine);color:#F4E9D8;font-size:clamp(22px,5.6vw,40px);line-height:1.4}
-.winter .go{position:absolute;inset:0;z-index:1}
-.winter .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px 30px;padding-top:44px;padding-bottom:48px;text-align:center}
-.winter b{color:var(--gold-l);font-weight:700}
-.winter a{color:#fff;font-weight:700;text-decoration:none;border-bottom:1px solid var(--gold-l)}
-.dday{display:inline-block;padding:1px 10px;border-radius:999px;background:var(--rose);color:#fff;font-weight:700;font-size:13px;letter-spacing:.04em}
 
 /* 머리 */
 .hd{position:sticky;top:0;z-index:50;background:rgba(252,249,243,.94);backdrop-filter:saturate(1.2) blur(10px);-webkit-backdrop-filter:saturate(1.2) blur(10px);border-bottom:1px solid var(--line)}
@@ -592,14 +579,6 @@ footer .bar{margin-top:56px;height:12px}
   <div class="wrap"><b>SOPHOS 입시 컨설팅</b><span>가능성을 읽고, 합격을 설계합니다.</span><span class="cta">컨설팅 보기 ›</span></div>
 </a>
 
-<div class="winter" id="winter" hidden>
-  <div class="wrap">
-    <span><b>2027 WINTER</b> 소포스 프라이빗 겨울 <span class="nowrap">과정 모집 중</span></span>
-    <span>12월 30일(수) 마감 <span class="dday" id="dday"></span></span>
-    <span style="color:#fff;font-weight:700;border-bottom:2px solid var(--gold-l)">과정 보기 ›</span>
-  </div>
-  <a class="go" href="#private" aria-label="2027 겨울 프라이빗 과정 보기"></a>
-</div>
 
 <header class="hd">
   <div class="wrap">
@@ -872,7 +851,7 @@ footer .bar{margin-top:56px;height:12px}
       <p class="cs-tag">국어 · 수학 · 프리미엄 소수정예</p>
       <h2 class="cs-title">소포스 프라이빗<small>PRIVATE</small></h2>
     </div>
-    <p class="lead rv" style="max-width:780px;margin:30px 0 0">통합형 수능과 5등급제 내신. 기준이 바뀐 대입 앞에서, 소수의 학생과 하루를 온전히 보내며 국어는 읽는 힘을, 수학은 개념의 뼈대를 다집니다.</p>
+    <p class="lead rv" style="max-width:780px;margin:30px 0 0">통합형 수능과 5등급제 내신. 기준이 바뀐 대입 앞에서, 국어는 읽는 힘을, 수학은 개념의 뼈대를 다집니다.</p>
     <div class="tcards">
       <article class="tcard rv">
         <p class="sbj">LOGOS · 국어</p>
@@ -885,8 +864,7 @@ footer .bar{margin-top:56px;height:12px}
           <li>긴 지문을 정확하게 읽는 힘</li>
           <li>근거를 들어 답을 쓰는 연습</li>
         </ul>
-        <p class="when">겨울 · 1월 월 · 수 오후 1시–4시 · 8차시</p>
-        <a class="tvid" href="https://www.youtube.com/watch?v=_2d3jjK-Yxw&amp;t=2223s" target="_blank" rel="noopener" data-ev="video_lee"><span class="pl" aria-hidden="true">▶</span><span><b>강의 영상 보기</b><small>2027학년도 6월 모의평가 독서<span class="nowrap"> · 최상위권 추론 학습</span></small></span></a>
+                <a class="tvid" href="https://www.youtube.com/watch?v=_2d3jjK-Yxw&amp;t=2223s" target="_blank" rel="noopener" data-ev="video_lee"><span class="pl" aria-hidden="true">▶</span><span><b>강의 영상 보기</b><small>2027학년도 6월 모의평가 독서<span class="nowrap"> · 최상위권 추론 학습</span></small></span></a>
       </article>
       <article class="tcard rv">
         <p class="sbj">MATHESIS · 수학</p>
@@ -899,27 +877,9 @@ footer .bar{margin-top:56px;height:12px}
           <li>계산과 풀이 과정을 논리적으로</li>
           <li>첫날 진단 테스트로 수준 확인</li>
         </ul>
-        <p class="when">겨울 · 1월 화 · 목 오후 1시–4시 · 8차시</p>
-      </article>
+              </article>
     </div>
-    <div class="day rv">
-      <h3>소포스 프라이빗의 하루</h3>
-      <p class="sub">수업이 끝나도 질문이 남지 않게. 하루를 통째로 설계합니다.</p>
-      <div class="tl">
-        <div><b>09:30</b><strong>미니 모의고사</strong><span>실전 감각을 매일 점검합니다</span></div>
-        <div><b>12:00</b><strong>점심 · 채점</strong><span>오전 시험을 바로 채점합니다</span></div>
-        <div><b>13:00</b><strong>본 수업</strong><span>국어 · 수학 핵심 수업 3시간</span></div>
-        <div><b>16:00</b><strong>자기주도 학습</strong><span>오답 정리 · 과제 · 바로 질의응답</span></div>
-        <div><b>20:00</b><strong>마무리</strong><span>하루의 학습을 점검하고 마칩니다</span></div>
-      </div>
-    </div>
-    <div class="promise rv">
-      <div><b>16명</b><span>반별 정원<br><span class="nowrap">10명 이상 개강</span></span></div>
-      <div><b class="nowrap">9시간 30분</b><span>수업 · 모의고사<br>자기주도</span></div>
-      <div><b>2회</b><span>성장 리포트<br>4회차 · 8회차</span></div>
-      <div><b>12.30</b><span>겨울 과정<br>모집 마감 (수)</span></div>
-    </div>
-    <p class="rv" style="margin:18px 0 0;font-size:14px;color:var(--muted)">중 · 고등 통합반 · 2월 일정은 확정 후 안내합니다 · 주니어솔로몬학원 교습과정으로 운영합니다</p>
+    <p class="rv" style="margin:18px 0 0;font-size:14px;color:var(--muted)">주니어솔로몬학원 교습과정으로 운영합니다</p>
   </div>
 </section>
 
@@ -1035,9 +995,8 @@ footer .bar{margin-top:56px;height:12px}
       <img src="img/vol1.jpg" alt="SOPHOS TABLE Vol.1 2028 고입·대입 학부모 가이드북 표지">
       <div>
         <h3>입시 컨설팅을 신청하시면</h3>
-        <p>SOPHOS TABLE Vol.1 학부모 가이드북을 먼저 신청하신 분께 드립니다. 한정 부수로 준비해 <span class="nowrap">모두 나가면 마감합니다.</span><br>얼리 등록 · 신규 등록 상담 고객께는 응원 문장 3색 볼펜과 명언 L파일을 함께 드립니다(2월 28일까지).</p>
+        <p>SOPHOS TABLE Vol.1 학부모 가이드북을 먼저 신청하신 분께 드립니다. 한정 부수로 준비해 <span class="nowrap">모두 나가면 마감합니다.</span></p>
       </div>
-      <button class="btn btn-wine" type="button" data-lb="img/gift.jpg">선물 보기</button>
     </div>
   </div>
 </section>
@@ -1194,15 +1153,7 @@ footer .bar{margin-top:56px;height:12px}
 (function(){
   // 한국 시간 기준 오늘
   var now=new Date(Date.now()+9*3600e3), today=now.toISOString().slice(0,10);
-  var deadline='2026-12-30';
-  if(today<=deadline){
-    var d=Math.round((Date.parse(deadline)-Date.parse(today))/864e5);
-    document.getElementById('dday').textContent=d===0?'D-DAY':'D-'+d;
-    // 2026-12-18 원장님 지시: 상단 띠는 날마다 교대(겨울 모집 띠 ↔ 입시 컨설팅 띠). 마감일이 지나면 컨설팅 띠만 남는다.
-    var showWinter=Math.floor(now.getTime()/864e5)%2===0;
-    document.getElementById('winter').hidden=!showWinter;
-    var cb=document.querySelector('.cbn'); if(cb) cb.hidden=showWinter;
-  }
+  // 2026-12-19 원장님 지시: 겨울 과정 모집 띠 내림. 상단에는 입시 컨설팅 띠만 둔다.
 
   // 학년별 한 길
   var C={gw:{n:'I',c:'#B8404D',t:'고원재',a:'#gowonjae'},pv:{n:'II',c:'#5C1A28',t:'소포스 프라이빗',a:'#private'},st:{n:'III',c:'#A9824A',t:'소포스 스테디',a:'#steady'},ch:{n:'σ',c:'#3E111B',t:'입시 컨설팅',a:'#chef'}};
@@ -1316,7 +1267,7 @@ footer .bar{margin-top:56px;height:12px}
   ui();
 })();
 </script>
-<script src="/nav.js" defer></script>
+
 <script>
 /* 내 화면으로 들어가기 — 주니어솔로몬과 같은 아래 고정 띠 */
 (function(){

@@ -151,7 +151,7 @@ document.getElementById('shareAll').onclick=function(){{openSheet({{title:'소�
 /* 공유 링크로 들어오면 그 기사로 이동해 잠깐 강조 */
 if(location.hash.length>1){{var tg=document.getElementById(decodeURIComponent(location.hash.slice(1)));if(tg)setTimeout(function(){{tg.scrollIntoView({{behavior:'smooth',block:'start'}});tg.classList.add('hl');setTimeout(function(){{tg.classList.remove('hl')}},3200)}},80)}}
 }})();
-</script><script src="/nav.js" defer></script></body></html>'''
+</script></body></html>'''
 
 def teaser(brief_href):
     rows = ''.join(f'''<a class="bt-item" href="{brief_href}#{E(x['id'])}"><span class="bt-cat">{E(x['cat'])}</span><span class="bt-t">{NB(E(x['title']))}</span><span class="bt-d">{NB(E(x['deck']))}</span><time>{kdate(x['date'])}</time></a>''' for x in items[:3])
