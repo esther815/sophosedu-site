@@ -596,9 +596,9 @@ footer .bar{margin-top:56px;height:12px}
   <div class="wrap">
     <span><b>2027 WINTER</b> 소포스 프라이빗 겨울 <span class="nowrap">과정 모집 중</span></span>
     <span>12월 30일(수) 마감 <span class="dday" id="dday"></span></span>
-    <span style="color:#fff;font-weight:700;border-bottom:2px solid var(--gold-l)">공지 보기 ›</span>
+    <span style="color:#fff;font-weight:700;border-bottom:2px solid var(--gold-l)">과정 보기 ›</span>
   </div>
-  <a class="go" href="https://juniorsolomon.com/member.html#notice" aria-label="2027 겨울특강 모집 공지 보기"></a>
+  <a class="go" href="#private" aria-label="2027 겨울 프라이빗 과정 보기"></a>
 </div>
 
 <header class="hd">
@@ -1247,9 +1247,8 @@ footer .bar{margin-top:56px;height:12px}
 (function(){
   // 이벤트 팝업 — until(마지막 날)이 지나면 자동으로 뜨지 않음. 카탈로그가 소진되면 soldout:true 로 바꾸면 내려감
   // 2026-12-12 원장님 지시: 홈페이지 팝업은 겨울특강 포스터 두 장만(1 → 2 순서). 예전 소식 창(볼펜·가이드북)은 내려 둠.
+  // 2026-12-19 원장님 지시: 겨울특강 포스터(고등 국어·수학) 팝업 내림. 새 소식은 아래 목록에 추가.
   var EV=[
-    {id:'w27a', until:'2026-12-30', poster:'img/winter27_poster1.jpg', alt:'SOPHOS 겨울특강 — 1월·2월 월~목, 국어(국어의 기준·이대건)·수학(몰입의 방·김영관), 모집 마감 12월 30일(수). 학원 대표번호 010-3212-8123', href:'#private', go:'과정 보기'},
-    {id:'w27b', until:'2026-12-30', poster:'img/winter27_poster2.jpg', alt:'소포스 프라이빗 과정 안내 — 국어 1.4(월)~1.27(수) 월·수 8차시, 수학 1.5(화)~1.28(목) 화·목 8차시, 주별 커리큘럼, 신청 방법, 교습비 각 96만원', href:'#private', go:'과정 보기'}
   ];
   var today=new Date(Date.now()+9*3600e3).toISOString().slice(0,10);
   function hid(id){try{return localStorage.getItem('sp_ep_'+id)===today}catch(e){return false}}
