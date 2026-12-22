@@ -20,6 +20,13 @@ def kdate(d):
     t = datetime.date.fromisoformat(d)
     return f"{t.year}. {t.month}. {t.day}.({WD[t.weekday()]})"
 
+def upd(x):
+    # 솔로몬 저널과 같은 정정·후속 기록(data 의 "updates"). 최신순.
+    ups = sorted(x.get('updates') or [], key=lambda u: u['date'], reverse=True)
+    if not ups: return ''
+    lis = ''.join(f'<li><time datetime="{u["date"]}">{kdate(u["date"])}</time> {E(u["text"])}</li>' for u in ups)
+    return f'<div class="updates"><p class="lab">정정·후속 기록</p><ul>{lis}</ul></div>'
+
 def card(x):
     pts = ''.join(f'<li>{E(p)}</li>' for p in x['points'])
     dbt = '<span class="dbt" title="수업 토론 주제">토론</span>' if x.get('debate') else ''
@@ -30,7 +37,8 @@ def card(x):
   <p class="deck">{E(x['deck'])}</p>
   <div class="three"><p class="lab">세 줄 요약</p><ol>{pts}</ol></div>
   <p class="note"><b>소포스 노트</b>{E(x['note'])}</p>
-  <div class="acts"><a class="orig" href="{E(x['url'])}" target="_blank" rel="noopener nofollow">원문 기사 보기 · {E(x['source'])} →</a>
+  {upd(x)}
+  <div class="acts"><a class="orig" href="{E(x['url'])}" target="_blank" rel="noopener nofollow">원문 기사 보기 · {E(x['source'])} →</a>{''.join(f' <a class="orig" href="{E(e["url"])}" target="_blank" rel="noopener nofollow">{E(e["label"])} →</a>' for e in x.get('extra', []))}
   <button type="button" class="shr" data-share-id="{E(x['id'])}" data-share-title="{E(x['title'])}">{SHARE_ICON} 공유하기</button></div>
 </article>'''
 
@@ -87,6 +95,10 @@ a{{color:inherit}}h1,h2{{text-wrap:balance}}p,li{{text-wrap:pretty}}
 .three ol{{margin:0;padding-left:22px}}.three li{{margin:6px 0;font-size:16px;line-height:1.7}}
 .note{{margin:16px 0 0;font-size:15.5px;line-height:1.7;color:var(--text);padding-left:14px;border-left:3px solid var(--rose)}}
 .note b{{display:inline-block;margin-right:10px;color:var(--rose);font-size:13.5px;letter-spacing:.04em}}
+.updates{{margin:16px 0 0;padding:14px 18px;background:#fff;border:1px solid var(--line)}}
+.updates .lab{{margin:0 0 8px;font-size:13px;font-weight:700;letter-spacing:.08em;color:var(--gold)}}
+.updates ul{{margin:0;padding-left:18px}}.updates li{{margin:6px 0;font-size:15px;line-height:1.65}}
+.updates time{{font-weight:700;color:var(--wine2);margin-right:6px}}
 .orig{{display:inline-block;margin-top:16px;font-size:14.5px;color:var(--wine2);text-decoration:none;border-bottom:1px solid var(--gold-l)}}
 .empty{{display:none;padding:50px 0;text-align:center;color:var(--muted)}}
 footer{{margin-top:70px;padding:34px 0 50px;border-top:1px solid var(--line);font-size:13px;color:var(--muted);line-height:1.9}}
