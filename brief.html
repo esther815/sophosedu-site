@@ -58,6 +58,10 @@ footer{margin-top:70px;padding:34px 0 50px;border-top:1px solid var(--line);font
 .mbtn{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:22px 0 0}
 .mbtn button,.mbtn a{display:inline-flex;align-items:center;gap:8px;padding:11px 22px;border-radius:999px;border:1px solid var(--gold-l);background:#fff;color:var(--wine2);font:600 14.5px 'Noto Sans KR',sans-serif;cursor:pointer;text-decoration:none}
 .mbtn a.sub{background:var(--wine);border-color:var(--wine);color:#fff}
+.notice{margin:28px 0 6px}
+.notice-lab{display:inline-block;margin:0 0 2px;padding:5px 15px;background:var(--wine2);color:#fff;font-size:13px;font-weight:700;letter-spacing:.06em}
+.notice .nc{border:2px solid var(--gold-l);background:#fff;padding:26px 24px 24px;margin-top:10px}
+.notice .nc .cat{background:var(--gold);border-color:var(--gold);color:#fff}
 .nc{scroll-margin-top:84px}.nc.hl{animation:hl 1.5s ease 2}@keyframes hl{50%{background:#F6EEE0}}
 .sh-bg{position:fixed;inset:0;background:rgba(39,27,29,.45);z-index:998;display:none}.sh-bg.on{display:block}
 .sh{position:fixed;left:50%;bottom:0;transform:translate(-50%,100%);width:min(480px,100%);background:#fff;z-index:999;padding:22px 20px calc(22px + env(safe-area-inset-bottom));transition:transform .25s;border-top:3px solid var(--wine)}
@@ -72,9 +76,7 @@ footer{margin-top:70px;padding:34px 0 50px;border-top:1px solid var(--line);font
 <header class="hd"><div class="wrap"><a class="brand" href="index.html"><img src="img/icon.png" alt=""><span><b>Sophos Edu</b><span>소포스에듀</span></span></a><a class="back" href="index.html">홈으로 →</a></div></header>
 <main class="wrap">
 <section class="mast"><p class="k">SOPHOS JOURNAL</p><h1>소포스 저널</h1><p>학부모가 꼭 알아야 할 입시·교육 뉴스를 골라, 제목만 읽어도 알 수 있게 정리합니다.</p><div class="mbtn"><button type="button" id="shareAll"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-3px"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg> 소포스 저널 공유하기</button></div><div class="rule"></div></section>
-<section class="top3" aria-label="최근 소식 세 줄"><p>LATEST · 최근 세 줄</p><ol><li><a href="#2612-28-national-education-plan-draft"><span>교육정책</span>국교위 10년 교육계획 시안, 서·논술형 평가 확대·대입은 3월</a></li><li><a href="#2612-28-science-gifted-schools"><span>고입</span>과학고 4곳, 과기원 부설 영재학교로 전환…2029년 개교</a></li><li><a href="#2612-27-rare-earth-chip-war"><span>시사</span>미국은 반도체를 막고, 중국은 희토류로 맞서는 패권 경쟁</a></li></ol></section>
-<div class="tools"><div class="chips" role="group" aria-label="분류"><button type="button" class="chip" data-f="전체" aria-pressed="true">전체</button><button type="button" class="chip" data-f="수능" aria-pressed="false">수능</button><button type="button" class="chip" data-f="논술" aria-pressed="false">논술</button><button type="button" class="chip" data-f="서·논술형" aria-pressed="false">서·논술형</button><button type="button" class="chip" data-f="대입" aria-pressed="false">대입</button><button type="button" class="chip" data-f="고입" aria-pressed="false">고입</button><button type="button" class="chip" data-f="내신" aria-pressed="false">내신</button><button type="button" class="chip" data-f="교육정책" aria-pressed="false">교육정책</button><button type="button" class="chip" data-f="시사" aria-pressed="false">시사</button><button type="button" class="chip" data-f="토론" aria-pressed="false">토론</button></div><input class="q" type="search" placeholder="검색 (예: 5등급, 정시)" aria-label="소포스 저널 검색"></div>
-<section id="list"><article class="nc" data-cat="교육정책" data-debate="0" id="2612-28-national-education-plan-draft">
+<section class="notice" aria-label="공지"><p class="notice-lab">공지 · 꼭 읽어 주세요</p><article class="nc" data-cat="교육정책" data-debate="0" id="2612-28-national-education-plan-draft">
   <div class="meta"><span class="cat">교육정책</span><time datetime="2026-12-28">2026. 12. 28.(월)</time><span class="src">국가교육위원회</span></div>
   <h2>국교위 10년 교육계획 시안, 서·논술형 평가 확대·대입은 3월</h2>
   <p class="deck">국가교육위원회가 12월 28일 「2028~2037 중장기 국가교육발전계획」 시안을 공개했다. 확정이 아닌 시안이며 최종안은 내년 3월 말 예정이다.</p>
@@ -83,8 +85,10 @@ footer{margin-top:70px;padding:34px 0 50px;border-top:1px solid var(--line);font
   
   <div class="acts"><a class="orig" href="https://www.ksw-news.com/news/articleView.html?idxno=3081663" target="_blank" rel="noopener nofollow">원문 기사 보기 · 국가교육위원회 →</a>
   <button type="button" class="shr" data-share-id="2612-28-national-education-plan-draft" data-share-title="국교위 10년 교육계획 시안, 서·논술형 평가 확대·대입은 3월"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-3px"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg> 공유하기</button></div>
-</article>
-<article class="nc" data-cat="고입" data-debate="0" id="2612-28-science-gifted-schools">
+</article></section>
+<section class="top3" aria-label="최근 소식 세 줄"><p>LATEST · 최근 세 줄</p><ol><li><a href="#2612-28-science-gifted-schools"><span>고입</span>과학고 4곳, 과기원 부설 영재학교로 전환…2029년 개교</a></li><li><a href="#2612-27-rare-earth-chip-war"><span>시사</span>미국은 반도체를 막고, 중국은 희토류로 맞서는 패권 경쟁</a></li><li><a href="#2612-26-korea-nuclear-sub"><span>시사</span>한국 핵추진 잠수함 상세설계 착수, 핵연료는 미국과 협의 중</a></li></ol></section>
+<div class="tools"><div class="chips" role="group" aria-label="분류"><button type="button" class="chip" data-f="전체" aria-pressed="true">전체</button><button type="button" class="chip" data-f="수능" aria-pressed="false">수능</button><button type="button" class="chip" data-f="논술" aria-pressed="false">논술</button><button type="button" class="chip" data-f="서·논술형" aria-pressed="false">서·논술형</button><button type="button" class="chip" data-f="대입" aria-pressed="false">대입</button><button type="button" class="chip" data-f="고입" aria-pressed="false">고입</button><button type="button" class="chip" data-f="내신" aria-pressed="false">내신</button><button type="button" class="chip" data-f="교육정책" aria-pressed="false">교육정책</button><button type="button" class="chip" data-f="시사" aria-pressed="false">시사</button><button type="button" class="chip" data-f="토론" aria-pressed="false">토론</button></div><input class="q" type="search" placeholder="검색 (예: 5등급, 정시)" aria-label="소포스 저널 검색"></div>
+<section id="list"><article class="nc" data-cat="고입" data-debate="0" id="2612-28-science-gifted-schools">
   <div class="meta"><span class="cat">고입</span><time datetime="2026-12-28">2026. 12. 28.(월)</time><span class="src">파이낸셜뉴스</span></div>
   <h2>과학고 4곳, 과기원 부설 영재학교로 전환…2029년 개교</h2>
   <p class="deck">과학기술정보통신부가 경남·경산·전북·충남과학고를 과학기술원 부설 과학영재학교로 최종 지정했다고 12월 28일 밝혔다.</p>
@@ -104,6 +108,26 @@ footer{margin-top:70px;padding:34px 0 50px;border-top:1px solid var(--line);font
   <div class="acts"><a class="orig" href="https://hankyung.com/article/202612241514i" target="_blank" rel="noopener nofollow">원문 기사 보기 · 한국경제 →</a>
   <button type="button" class="shr" data-share-id="2612-27-rare-earth-chip-war" data-share-title="미국은 반도체를 막고, 중국은 희토류로 맞서는 패권 경쟁"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-3px"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg> 공유하기</button></div>
 </article>
+<article class="nc" data-cat="시사" data-debate="0" id="2612-26-korea-nuclear-sub">
+  <div class="meta"><span class="cat">시사</span><time datetime="2026-12-26">2026. 12. 26.(토)</time><span class="src">헤럴드경제</span></div>
+  <h2>한국 핵추진 잠수함 상세설계 착수, 핵연료는 미국과 협의 중</h2>
+  <p class="deck">이재명 대통령이 12월 26일 핵추진 잠수함 건조 절차가 이미 시작됐고 예산을 확보해 상세설계에 착수한다고 밝혔다.</p>
+  <div class="three"><p class="lab">세 줄 요약</p><ol><li>대통령은 독자기술로 건조할 수 있고 이미 절차를 시작했다고 밝혔다.</li><li>농축 우라늄은 미국에서 들여와야 해서 핵연료 도입 절차를 협의 중이다. VOA는 이 문제가 아직 해결되지 않았다고 전했다.</li><li>국방부는 5월 저농축 우라늄을 쓰고 재래식 무기를 탑재하는 계획을 발표했으며, 첫 잠수함은 2030년대 중반 진수가 목표다.</li></ol></div>
+  <p class="note"><b>소포스 노트</b>핵추진 잠수함은 원자력을 동력으로 쓰는 것이지 핵무기를 싣는다는 뜻이 아닙니다. 아이와 안보 뉴스를 함께 읽으며 용어의 뜻을 정확히 구분해 보세요.</p>
+  
+  <div class="acts"><a class="orig" href="https://biz.heraldcorp.com/article/10980536" target="_blank" rel="noopener nofollow">원문 기사 보기 · 헤럴드경제 →</a>
+  <button type="button" class="shr" data-share-id="2612-26-korea-nuclear-sub" data-share-title="한국 핵추진 잠수함 상세설계 착수, 핵연료는 미국과 협의 중"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-3px"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg> 공유하기</button></div>
+</article>
+<article class="nc" data-cat="시사" data-debate="0" id="2612-25-japan-seabed-rare-earth">
+  <div class="meta"><span class="cat">시사</span><time datetime="2026-12-25">2026. 12. 25.(금)</time><span class="src">제민일보</span></div>
+  <h2>일본, 심해 희토류 개발에 5년간 3,702억 엔 투입</h2>
+  <p class="deck">일본 내각이 12월 25일 미나미토리섬 인근 심해 희토류 개발에 2027~2031년도 총 3,702억 엔을 배정하는 방안을 각의 결정했다.</p>
+  <div class="three"><p class="lab">세 줄 요약</p><ol><li>2031년도 상업 생산을 목표로 내걸었고, 첫해 2027년도 예산은 205억 2천만 엔이다.</li><li>심해 진흙을 퍼 올려 해상에서 물을 빼고 육상 정련 시설로 옮기는 일관 체계를 만든다.</li><li>정련 시설 부지와 사업 주체, 생산 단가 절감 목표는 아직 정해지거나 공개되지 않았다.</li></ol></div>
+  <p class="note"><b>소포스 노트</b>희토류는 전기차와 반도체 등에 쓰이는 핵심 소재입니다. 한 나라에 공급이 몰리면 어떤 일이 생길지 아이와 이야기해 보세요.</p>
+  
+  <div class="acts"><a class="orig" href="https://www.jemin.com/news/articleView.html?idxno=855268" target="_blank" rel="noopener nofollow">원문 기사 보기 · 제민일보 →</a>
+  <button type="button" class="shr" data-share-id="2612-25-japan-seabed-rare-earth" data-share-title="일본, 심해 희토류 개발에 5년간 3,702억 엔 투입"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-3px"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg> 공유하기</button></div>
+</article>
 <article class="nc" data-cat="시사" data-debate="0" id="2612-25-christmas-truce-2026">
   <div class="meta"><span class="cat">시사</span><time datetime="2026-12-25">2026. 12. 25.(금)</time><span class="src">파이낸셜뉴스</span></div>
   <h2>성탄절 휴전, 러시아·우크라이나 48시간과 미얀마 36시간</h2>
@@ -113,6 +137,16 @@ footer{margin-top:70px;padding:34px 0 50px;border-top:1px solid var(--line);font
   
   <div class="acts"><a class="orig" href="https://www.fnnews.com/news/202612250849213993" target="_blank" rel="noopener nofollow">원문 기사 보기 · 파이낸셜뉴스 →</a>
   <button type="button" class="shr" data-share-id="2612-25-christmas-truce-2026" data-share-title="성탄절 휴전, 러시아·우크라이나 48시간과 미얀마 36시간"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-3px"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg> 공유하기</button></div>
+</article>
+<article class="nc" data-cat="교육정책" data-debate="0" id="2612-24-tuition-cap-2027">
+  <div class="meta"><span class="cat">교육정책</span><time datetime="2026-12-24">2026. 12. 24.(목)</time><span class="src">서울신문</span></div>
+  <h2>내년 대학 등록금 인상 한도 2.84%, 3년 연속 하락</h2>
+  <p class="deck">교육부가 12월 24일 2027학년도 대학(대학원) 등록금 법정 인상 한도를 2.84%로 공고했다. 직전 3개 연도 평균 물가상승률의 1.2배다.</p>
+  <div class="three"><p class="lab">세 줄 요약</p><ol><li>법정 인상 한도 2.84%는 올해(3.19%)보다 0.35%포인트 낮다.</li><li>작년 고등교육법 개정으로 상한이 물가상승률의 1.5배에서 1.2배로 바뀌었고, 한도는 2024년 5.64%, 지난해 5.49%, 올해 3.19%에 이어 3년 연속 하락했다.</li><li>각 대학은 이 한도 안에서 등록금심의위원회 논의를 거쳐 등록금을 정한다.</li></ol></div>
+  <p class="note"><b>소포스 노트</b>법정 한도는 최대치이므로 실제 등록금은 대학마다 다릅니다. 지원 대학의 등록금 책정 결과는 각 대학 공지로 확인하세요.</p>
+  
+  <div class="acts"><a class="orig" href="https://seoul.co.kr/news/society/2026/12/24/20261224500065" target="_blank" rel="noopener nofollow">원문 기사 보기 · 서울신문 →</a>
+  <button type="button" class="shr" data-share-id="2612-24-tuition-cap-2027" data-share-title="내년 대학 등록금 인상 한도 2.84%, 3년 연속 하락"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-3px"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg> 공유하기</button></div>
 </article>
 <article class="nc" data-cat="시사" data-debate="0" id="2612-24-un-caretaker-pollard">
   <div class="meta"><span class="cat">시사</span><time datetime="2026-12-24">2026. 12. 24.(목)</time><span class="src">아시아경제</span></div>

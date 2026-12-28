@@ -5,6 +5,8 @@ ROOT = os.path.dirname(os.path.dirname(os.path.realpath(__file__)))  # 저장소
 
 E = html.escape
 items = sorted(json.load(open(os.path.join(ROOT, 'data', 'news.json'), encoding='utf8')), key=lambda x: x['date'], reverse=True)
+pinned = sorted([x for x in items if x.get('pin')], key=lambda x: x['pin'] if isinstance(x['pin'], int) and not isinstance(x['pin'], bool) else 99)  # 맨 위 「공지」 칸: news.json 기사에 "pin": 1 을 넣으면 고정
+feed = [x for x in items if not x.get('pin')]
 CATS = ['전체', '수능', '논술', '서·논술형', '대입', '고입', '내신', '교육정책', '시사', '토론']  # '토론'은 분류가 아니라 debate:true 기사 모아 보기
 WD = '월화수목금토일'
 SITE = 'https://sophosedu.co.kr/brief.html'
@@ -43,9 +45,10 @@ def card(x):
 </article>'''
 
 def page(icon_src, home_href):
-    top3 = ''.join(f'<li><a href="#{E(x["id"])}"><span>{E(x["cat"])}</span>{E(x["title"])}</a></li>' for x in items[:3])
+    top3 = ''.join(f'<li><a href="#{E(x["id"])}"><span>{E(x["cat"])}</span>{E(x["title"])}</a></li>' for x in feed[:3])
     chips = ''.join(f'<button type="button" class="chip" data-f="{c}" aria-pressed="{"true" if c=="전체" else "false"}">{c}</button>' for c in CATS)
-    cards = '\n'.join(card(x) for x in items)
+    cards = '\n'.join(card(x) for x in feed)
+    notice = (f'<section class="notice" aria-label="공지"><p class="notice-lab">공지 · 꼭 읽어 주세요</p>' + '\n'.join(card(x) for x in pinned) + '</section>') if pinned else ''
     SUB = '<a class="sub" href="member.html?ns=1">✉ 소포스 저널 구독하기 <small style="font-weight:400;opacity:.85">재원생 가족</small></a>' if SUBSCRIBE_ON else ''
     ld = json.dumps({"@context": "https://schema.org", "@type": "CollectionPage", "name": "소포스 저널",
                      "description": "중·고등 학부모를 위한 입시·교육 뉴스 요약", "publisher": {"@type": "EducationalOrganization", "name": "소포스에듀"}}, ensure_ascii=False)
@@ -109,6 +112,10 @@ footer{{margin-top:70px;padding:34px 0 50px;border-top:1px solid var(--line);fon
 .mbtn{{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:22px 0 0}}
 .mbtn button,.mbtn a{{display:inline-flex;align-items:center;gap:8px;padding:11px 22px;border-radius:999px;border:1px solid var(--gold-l);background:#fff;color:var(--wine2);font:600 14.5px 'Noto Sans KR',sans-serif;cursor:pointer;text-decoration:none}}
 .mbtn a.sub{{background:var(--wine);border-color:var(--wine);color:#fff}}
+.notice{{margin:28px 0 6px}}
+.notice-lab{{display:inline-block;margin:0 0 2px;padding:5px 15px;background:var(--wine2);color:#fff;font-size:13px;font-weight:700;letter-spacing:.06em}}
+.notice .nc{{border:2px solid var(--gold-l);background:#fff;padding:26px 24px 24px;margin-top:10px}}
+.notice .nc .cat{{background:var(--gold);border-color:var(--gold);color:#fff}}
 .nc{{scroll-margin-top:84px}}.nc.hl{{animation:hl 1.5s ease 2}}@keyframes hl{{50%{{background:#F6EEE0}}}}
 .sh-bg{{position:fixed;inset:0;background:rgba(39,27,29,.45);z-index:998;display:none}}.sh-bg.on{{display:block}}
 .sh{{position:fixed;left:50%;bottom:0;transform:translate(-50%,100%);width:min(480px,100%);background:#fff;z-index:999;padding:22px 20px calc(22px + env(safe-area-inset-bottom));transition:transform .25s;border-top:3px solid var(--wine)}}
@@ -123,6 +130,7 @@ footer{{margin-top:70px;padding:34px 0 50px;border-top:1px solid var(--line);fon
 <header class="hd"><div class="wrap"><a class="brand" href="{home_href}"><img src="{icon_src}" alt=""><span><b>Sophos Edu</b><span>소포스에듀</span></span></a><a class="back" href="{home_href}">홈으로 →</a></div></header>
 <main class="wrap">
 <section class="mast"><p class="k">SOPHOS JOURNAL</p><h1>소포스 저널</h1><p>학부모가 꼭 알아야 할 입시·교육 뉴스를 골라, 제목만 읽어도 알 수 있게 정리합니다.</p><div class="mbtn"><button type="button" id="shareAll">{SHARE_ICON} 소포스 저널 공유하기</button>{SUB}</div><div class="rule"></div></section>
+{notice}
 <section class="top3" aria-label="최근 소식 세 줄"><p>LATEST · 최근 세 줄</p><ol>{top3}</ol></section>
 <div class="tools"><div class="chips" role="group" aria-label="분류">{chips}</div><input class="q" type="search" placeholder="검색 (예: 5등급, 정시)" aria-label="소포스 저널 검색"></div>
 <section id="list">{cards}</section>
